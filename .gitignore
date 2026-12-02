@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# 編輯器
+.vscode/
+.idea/
+
+# 日誌
+*.log
+
+# 依賴（本專案無，保留以防日後加入）
+node_modules/
+
+# 臨時檔案
+*.tmp
+~$*

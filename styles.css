@@ -1,0 +1,790 @@
+/* ===========================================================
+   粵語長者照護指令助手 · 演示版
+   設計基調：極簡、清晰、大按鈕大字體
+   主色：柔和淺棕色系；警示：柔和黃色
+   無漸變、無裝飾插畫、無多餘動效
+   =========================================================== */
+
+:root {
+  /* 柔和淺棕色系 */
+  --bg: #f6f1ea;
+  --bg-outer: #e4d8c9;
+  --surface: #ffffff;
+  --brown: #8c6e54;
+  --brown-dark: #6f563f;
+  --brown-soft: #e7dccf;
+  --text: #33291f;
+  --text-muted: #8a7b6b;
+
+  /* 警示柔和黃 */
+  --yellow: #fbe49b;
+  --yellow-strong: #f4d25c;
+
+  --radius-lg: 20px;
+  --radius-md: 16px;
+
+  --font: "PingFang HK", "PingFang TC", "Noto Sans TC",
+    "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg-outer);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 手機豎屏容器（桌面端居中顯示） */
+.app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------------- 顶部栏 ---------------- */
+.topbar {
+  flex: 0 0 auto;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 16px;
+}
+
+/* 不起眼嘅「切換角色」 */
+.role-switch {
+  appearance: none;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--text-muted);
+  padding: 10px 4px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--brown-soft);
+}
+
+.role-switch[hidden] {
+  display: none;
+}
+
+/* ---------------- 视图容器 ---------------- */
+.viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ---------------- 页面 1 · 角色選擇 ---------------- */
+.role-select {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.role-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 700;
+  text-align: center;
+  color: var(--brown-dark);
+  padding: 0 24px;
+}
+
+.role-subtitle {
+  margin: 12px 0 0;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.role-buttons {
+  width: 100%;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.role-btn {
+  width: 90%;
+  min-height: 96px;
+  padding: 20px 16px;
+  border: 2px solid var(--brown-soft);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+
+.role-btn:active {
+  background: #fbf7f2;
+  transform: scale(0.985);
+}
+
+/* ---------------- 佔位頁（後續階段填充） ---------------- */
+.placeholder {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.placeholder h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--brown-dark);
+}
+
+.placeholder p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 300px;
+}
+
+/* 家人端只读占位标记用黄色 */
+.placeholder-note {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--brown-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===========================================================
+   長者端（階段 2 / 3）
+   =========================================================== */
+
+.elderly-screen {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 20px 24px;
+}
+
+.elderly-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+  width: 100%;
+}
+
+/* ---- 黃色問題橫幅 ---- */
+.question-banner {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--yellow);
+  border: 2px solid var(--yellow-strong);
+  border-radius: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.question-banner:active {
+  background: #f6da7a;
+}
+
+.question-banner__text {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--brown-dark);
+}
+
+.question-banner__badge {
+  flex: 0 0 auto;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--brown-dark);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ---- 問題頁標題 ---- */
+.question-head {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.question-eyebrow {
+  margin: 0;
+  font-size: 24px;
+  color: var(--text-muted);
+}
+
+.question-text {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.4;
+  font-weight: 800;
+  color: var(--brown-dark);
+}
+
+/* ---- 大圓形錄音按鈕 ---- */
+.record-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.record-btn {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: none;
+  background: var(--brown);
+  color: #fff;
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  transition: background 0.12s ease;
+}
+
+.record-btn.is-pressing {
+  background: var(--brown-dark);
+}
+
+.record-btn:disabled {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.record-btn.is-pressing::before,
+.record-btn.is-pressing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid var(--brown);
+  pointer-events: none;
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+
+.record-btn.is-pressing::after {
+  animation-delay: 0.7s;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.record-btn__label {
+  position: relative;
+  z-index: 1;
+  padding: 0 12px;
+}
+
+.record-hint {
+  margin: 0;
+  font-size: 24px;
+  color: var(--text-muted);
+}
+
+/* ---- 「或」分隔 ---- */
+.or-divider {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 24px;
+  color: var(--text-muted);
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 2px;
+  background: var(--brown-soft);
+}
+
+/* ---- 文字輸入 ---- */
+.text-entry {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.text-entry__label {
+  font-size: 24px;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 96px;
+  resize: none;
+  padding: 16px 18px;
+  border: 2px solid var(--brown-soft);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.text-input::placeholder {
+  color: #b3a695;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--brown);
+}
+
+.text-input:disabled {
+  opacity: 0.6;
+}
+
+/* ---- 通用按鈕 ---- */
+.btn {
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  min-height: 68px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn--primary {
+  background: var(--brown);
+  color: #fff;
+  border-color: var(--brown);
+}
+
+.btn--primary:active {
+  background: var(--brown-dark);
+}
+
+.btn--ghost {
+  background: var(--surface);
+  color: var(--brown-dark);
+  border-color: var(--brown-soft);
+}
+
+.btn--ghost:active {
+  background: #fbf7f2;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ---- 辨識結果卡片 ---- */
+.result-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border: 2px solid var(--brown-soft);
+  border-radius: 22px;
+  text-align: left;
+}
+
+.result-card__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.result-card__text {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.result-card__actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.result-card__actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ---- 已傳送 / 已回覆 ---- */
+.status-state {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.status-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--brown-dark);
+  text-align: center;
+}
+
+/* ===========================================================
+   外佣端（階段 4）
+   =========================================================== */
+
+.helper-screen {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 20px 24px;
+}
+
+.helper-title {
+  margin: 0 0 2px;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--brown-dark);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border: 2px solid var(--brown-soft);
+  border-radius: 16px;
+}
+
+.task-card--waiting {
+  background: var(--yellow);
+  border-color: var(--yellow-strong);
+}
+
+.task-card__check {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  accent-color: var(--brown);
+  cursor: pointer;
+}
+
+.task-card__check:disabled {
+  cursor: default;
+}
+
+.task-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-card__name {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.task-card__time {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.task-card__status {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--brown-dark);
+}
+
+.task-card__ask {
+  flex: 0 0 auto;
+  min-height: 56px;
+  min-width: 72px;
+  padding: 10px 18px;
+  border: 2px solid var(--brown);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--brown-dark);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.task-card__ask:active {
+  background: #fbf7f2;
+}
+
+.task-card__ask:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---- 黃色系統提示卡 ---- */
+.system-card {
+  padding: 18px;
+  background: var(--yellow);
+  border: 2px solid var(--yellow-strong);
+  border-radius: 16px;
+}
+
+.system-card__text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--brown-dark);
+}
+
+/* ---- 外佣打字發問（僅演示） ---- */
+.helper-ask-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: var(--surface);
+  border: 2px dashed var(--brown-soft);
+  border-radius: 16px;
+}
+
+.helper-ask-box__label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brown-dark);
+}
+
+.helper-ask-box__input {
+  width: 100%;
+  min-height: 72px;
+  resize: none;
+  padding: 12px 14px;
+  border: 2px solid var(--brown-soft);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.helper-ask-box__input::placeholder {
+  color: #b3a695;
+}
+
+.helper-ask-box__input:focus {
+  outline: none;
+  border-color: var(--brown);
+}
+
+.helper-ask-box__send {
+  align-self: flex-end;
+  min-height: 56px;
+  padding: 12px 30px;
+  border: 2px solid var(--brown);
+  border-radius: 12px;
+  background: var(--brown);
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.helper-ask-box__send:active {
+  background: var(--brown-dark);
+}
+
+.helper-ask-box__feedback {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--brown-dark);
+}
+
+.helper-ask-box__feedback[hidden] {
+  display: none;
+}
+
+/* ===========================================================
+   家人端（階段 5）
+   =========================================================== */
+
+.task-card__reply {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--brown-dark);
+}
+
+.family-screen {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 20px 24px;
+}
+
+.family-title {
+  margin: 0 0 2px;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--brown-dark);
+}
+
+.family-summary {
+  padding: 18px;
+  background: var(--surface);
+  border: 2px solid var(--brown-soft);
+  border-radius: 16px;
+}
+
+.family-summary__text {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.family-stat {
+  white-space: nowrap;
+}
+
+.family-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ===========================================================
+   階段 7 · 移動端打磨：鍵盤彈出時輸入框不被遮擋
+   =========================================================== */
+
+.text-input,
+.helper-ask-box__input {
+  scroll-margin-bottom: 140px;
+}
