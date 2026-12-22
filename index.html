@@ -3,773 +3,780 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FAF7F2" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%237A563E'/%3E%3Cpath d='M24 35s-11-6.9-11-14.5A6.5 6.5 0 0 1 24 16a6.5 6.5 0 0 1 11 4.5C35 28.1 24 35 24 35z' fill='%23FAF7F2'/%3E%3C/svg%3E" />
-  <meta name="description" content="EchoCare 粵語長者照護指令助手（演示版 V3）— 連接長者、外傭與家人的無障礙照護溝通演示介面。" />
-  <title>EchoCare · 粵語長者照護指令助手（演示版 V3）</title>
+  <meta name="theme-color" content="#F6F4EF" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%23C8613A'/%3E%3Cpath d='M24 34.5S13.5 27.8 13.5 20.5a6.2 6.2 0 0 1 10.5-4.4 6.2 6.2 0 0 1 10.5 4.4C34.5 27.8 24 34.5 24 34.5z' fill='%23FCF9F2'/%3E%3C/svg%3E" />
+  <meta name="description" content="EchoCare — 溫潤溫暖的粵語長者家庭照護指令助手，連結長者、外傭與家人。" />
+  <title>EchoCare · 粵語長者照護指令助手</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell" id="appShell">
-    <!-- Floating Push-Style Notification Toast -->
-    <div id="pushToast" class="push-toast hidden" role="status" aria-live="polite">
-      <div class="push-toast-icon" id="pushToastIcon" aria-hidden="true"></div>
-      <div class="push-toast-content">
-        <div class="push-toast-title" id="pushToastTitle">新通知</div>
-        <div class="push-toast-body" id="pushToastBody"></div>
+  <div class="stage">
+    <!-- ====================================================================
+         OUTER DEMO CONTROL BAR (Strictly outside the consumer App screen)
+         ==================================================================== -->
+    <div id="demoBar" class="demo-bar" aria-label="演示視角切換列">
+      <span class="demo-bar-label">演示視角</span>
+      <div class="demo-pills" role="group" aria-label="快速切換視角">
+        <button type="button" class="demo-pill" data-demo-role="elderly">
+          <span>長者</span>
+          <span class="demo-dot hidden" id="demoDot-elderly" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="demo-pill" data-demo-role="helper">
+          <span>外傭</span>
+          <span class="demo-dot hidden" id="demoDot-helper" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="demo-pill" data-demo-role="family">
+          <span>家人</span>
+          <span class="demo-dot hidden" id="demoDot-family" aria-hidden="true"></span>
+        </button>
       </div>
-      <button type="button" id="pushToastClose" class="push-toast-close" aria-label="關閉通知">✕</button>
+      <div class="demo-actions">
+        <button type="button" id="demoRolesBtn" class="demo-util-btn">角色頁</button>
+        <button type="button" id="demoResetBtn" class="demo-util-btn">重置</button>
+      </div>
     </div>
 
-    <!-- Top Navigation Bar (Visible in Workspace) -->
-    <header id="topBar" class="top-bar hidden">
-      <button type="button" id="goHomeBtn" class="home-btn">← 角色</button>
-
-      <div class="quick-role-pills" role="group" aria-label="快速切換角色">
-        <button type="button" class="role-pill-btn" data-role="elderly">
-          <span>長者</span>
-          <span class="pill-dot hidden" id="dot-elderly" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="role-pill-btn" data-role="helper">
-          <span>Helper</span>
-          <span class="pill-dot hidden" id="dot-helper" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="role-pill-btn" data-role="family">
-          <span>家人</span>
-          <span class="pill-dot hidden" id="dot-family" aria-hidden="true"></span>
-        </button>
+    <!-- ====================================================================
+         PURE CONSUMER PHONE FRAME (Zero developer clutter inside)
+         ==================================================================== -->
+    <div class="phone-frame" id="phoneFrame">
+      <!-- Floating Push Notification Banner inside App -->
+      <div id="pushToast" class="push-toast hidden" role="status" aria-live="polite">
+        <div class="push-toast-icon" id="pushToastIcon" aria-hidden="true"></div>
+        <div class="push-toast-content">
+          <div class="push-toast-title" id="pushToastTitle"></div>
+          <div class="push-toast-body" id="pushToastBody"></div>
+        </div>
+        <button type="button" id="pushToastClose" class="push-toast-close" aria-label="關閉">✕</button>
       </div>
 
-      <button type="button" id="notifBellBtn" class="notif-bell-btn" aria-label="查看通知">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-        </svg>
-        <span id="notifBadge" class="notif-badge hidden">0</span>
-      </button>
-    </header>
-
-    <!-- ======================================================================
-         SCREEN 0: APP LOGIN & TERMS OF SERVICE
-         ====================================================================== -->
-    <main id="screen-login" class="login-screen">
-      <div class="login-card-wrap">
-        <div class="login-brand">
-          <div class="brand-logo" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none">
-              <rect width="48" height="48" rx="14" fill="#7A563E"></rect>
-              <path d="M24 35s-11-6.9-11-14.5A6.5 6.5 0 0 1 24 16a6.5 6.5 0 0 1 11 4.5C35 28.1 24 35 24 35z" fill="#FAF7F2"></path>
-              <path d="M18.5 23.5c1.5-2.5 3.6-2.5 5 0s3.5 2.5 5.5 0" stroke="#7A563E" stroke-width="2.4" stroke-linecap="round"></path>
-            </svg>
-          </div>
-          <h1 class="brand-title">EchoCare</h1>
-          <p class="brand-subtitle">粵語長者照護指令助手 · 家庭帳號登入</p>
-        </div>
-
-        <form id="loginForm" class="login-form" novalidate>
-          <div class="demo-notice">
-            UI 演示模式：已預填測試家庭帳號，勾選條款後即可直接體驗。
+      <!-- SCREEN 0: LOGIN & TERMS -->
+      <main id="screen-login" class="screen login-screen">
+        <div class="login-inner">
+          <div class="login-hero">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="15" fill="#C8613A"></rect>
+                <path d="M24 34.5S13.5 27.8 13.5 20.5a6.2 6.2 0 0 1 10.5-4.4 6.2 6.2 0 0 1 10.5 4.4C34.5 27.8 24 34.5 24 34.5z" fill="#FCF9F2"></path>
+                <path d="M18.8 23.2c1.4-2.1 3.3-2.1 4.6 0s3.4 2.1 5.2 0" stroke="#C8613A" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <h1 class="brand-wordmark">EchoCare</h1>
+            <p class="brand-tagline">讓粵語指令，溫柔傳達到家人與照護者手中</p>
           </div>
 
-          <label class="field-group" for="loginAccountInput">
-            <span class="field-label">家庭手機號碼 / 帳號</span>
-            <input
-              id="loginAccountInput"
-              type="text"
-              class="field-input"
-              value="+852 9123 4567"
-              autocomplete="username"
-            />
-          </label>
-
-          <label class="field-group" for="loginPasswordInput">
-            <span class="field-label">登入密碼 / 驗證碼</span>
-            <input
-              id="loginPasswordInput"
-              type="password"
-              class="field-input"
-              value="88888888"
-              autocomplete="current-password"
-            />
-          </label>
-
-          <div id="termsBox" class="terms-box">
-            <label class="terms-check-label" for="termsCheckbox">
-              <input type="checkbox" id="termsCheckbox" class="terms-checkbox" />
-              <span class="terms-text">
-                我已閱讀並同意
-                <button type="button" class="inline-link-btn" data-open-terms="service">《服務條款》</button>
-                及
-                <button type="button" class="inline-link-btn" data-open-terms="privacy">《私隱及個人資料收集聲明》</button>
-              </span>
+          <form id="loginForm" class="login-card" novalidate>
+            <label class="field-group" for="loginAccountInput">
+              <span class="field-label">家庭手機號碼</span>
+              <input
+                id="loginAccountInput"
+                type="text"
+                class="field-input"
+                value="+852 9123 4567"
+                autocomplete="username"
+              />
             </label>
-            <p id="termsErrorMsg" class="terms-error-msg hidden">
-              請先閱讀並勾選同意《服務條款》及私隱聲明，方可登入使用。
-            </p>
-          </div>
 
-          <button type="submit" id="loginSubmitBtn" class="primary-cta-btn">
-            登入並進入家庭空間
-          </button>
+            <label class="field-group" for="loginPasswordInput">
+              <span class="field-label">登入密碼</span>
+              <input
+                id="loginPasswordInput"
+                type="password"
+                class="field-input"
+                value="88888888"
+                autocomplete="current-password"
+              />
+            </label>
 
-          <p class="login-footnote">
-            遵守香港《個人資料（私隱）條例》(PDPO) 原則 · 非醫療診斷工具
-          </p>
-        </form>
-      </div>
-    </main>
-
-    <!-- ======================================================================
-         SCREEN 1: ROLE SELECTION
-         ====================================================================== -->
-    <main id="screen-roles" class="role-screen hidden">
-      <div class="role-top-utility">
-        <span class="family-account-chip" id="familyAccountChip">陳氏家庭 · +852 9123 4567</span>
-        <div class="role-utility-links">
-          <button type="button" class="text-utility-btn" data-open-terms="service">條款</button>
-          <button type="button" class="text-utility-btn" id="logoutBtn">登出</button>
-        </div>
-      </div>
-
-      <div class="brand-header">
-        <div class="brand-logo brand-logo-sm" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect width="48" height="48" rx="14" fill="#7A563E"></rect>
-            <path d="M24 35s-11-6.9-11-14.5A6.5 6.5 0 0 1 24 16a6.5 6.5 0 0 1 11 4.5C35 28.1 24 35 24 35z" fill="#FAF7F2"></path>
-            <path d="M18.5 23.5c1.5-2.5 3.6-2.5 5 0s3.5 2.5 5.5 0" stroke="#7A563E" stroke-width="2.4" stroke-linecap="round"></path>
-          </svg>
-        </div>
-        <h2 class="role-page-title">請選擇你的身份</h2>
-        <p class="brand-subtitle">一鍵進入專屬介面 · 跨角色即時聯動</p>
-      </div>
-
-      <div class="role-stack">
-        <button type="button" class="role-card-btn role-card-elderly" data-select-role="elderly">
-          <div class="role-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-              <line x1="12" y1="19" x2="12" y2="23"></line>
-              <line x1="8" y1="23" x2="16" y2="23"></line>
-            </svg>
-          </div>
-          <div class="role-card-copy">
-            <span class="role-card-main">我係長者</span>
-            <span class="role-card-sub">粵語點按錄音 · 手寫輸入 · 語音播報確認</span>
-          </div>
-          <span class="role-card-badge hidden" id="roleBadge-elderly">1</span>
-        </button>
-
-        <button type="button" class="role-card-btn role-card-helper" data-select-role="helper">
-          <div class="role-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 11l3 3L22 4"></path>
-              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-            </svg>
-          </div>
-          <div class="role-card-copy">
-            <span class="role-card-main">I am helper</span>
-            <span class="role-card-sub">English · Tagalog · Bahasa Indonesia</span>
-          </div>
-          <span class="role-card-badge hidden" id="roleBadge-helper">1</span>
-        </button>
-
-        <button type="button" class="role-card-btn role-card-family" data-select-role="family">
-          <div class="role-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-          </div>
-          <div class="role-card-copy">
-            <span class="role-card-main">我是家人</span>
-            <span class="role-card-sub">繁體中文今日摘要 · 即時進度 · 歷史紀錄</span>
-          </div>
-          <span class="role-card-badge hidden" id="roleBadge-family">1</span>
-        </button>
-      </div>
-    </main>
-
-    <!-- ======================================================================
-         SCREEN 2: WORKSPACE & BOTTOM TAB BAR
-         ====================================================================== -->
-    <div id="screen-workspace" class="workspace hidden">
-      <!-- TAB 1: MAIN FUNCTION (今日照護 / Today's Care) -->
-      <section id="tab-main" class="tab-panel active">
-        <!-- 1A. ELDERLY VIEW (長者端 — ≥24px text, ≥64px buttons) -->
-        <div id="view-elderly" class="elderly-container hidden">
-          <!-- Audio Readback Utility Strip -->
-          <div class="elderly-audio-strip">
-            <button type="button" id="ttsToggleBtn" class="elderly-audio-chip active" aria-pressed="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-              </svg>
-              <span id="ttsToggleLabel">語音朗讀：開</span>
-            </button>
-
-            <button type="button" id="elderlyListenGuideBtn" class="elderly-audio-chip guide-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polygon points="10 8 16 12 10 16 10 8"></polygon>
-              </svg>
-              <span>聽指引</span>
-            </button>
-          </div>
-
-          <!-- Active Speaking Visualizer Bar -->
-          <div id="elderlySpeakingBanner" class="speaking-banner hidden" role="status" aria-live="polite">
-            <div class="eq-bars" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <span id="elderlySpeakingText">正在為你讀出內容…</span>
-          </div>
-
-          <!-- Persistent Amber Shortcut Banner (only shown if elder temporarily deferred a pending question) -->
-          <button type="button" id="elderlyPendingBanner" class="elderly-pending-shortcut hidden">
-            <span>工人姐姐仲等緊你回覆，點此即刻答覆 →</span>
-          </button>
-
-          <!-- MODE 1: STANDARD INSTRUCTION INPUT (Voice Tap-Start/Stop + Handwriting) -->
-          <div id="elderlyMainMode" class="elderly-mode-wrap">
-            <!-- Input Mode Switcher -->
-            <div id="elderlyInputSwitcher" class="elderly-input-switcher" role="tablist" aria-label="輸入方式">
-              <button type="button" class="elderly-mode-btn active" data-elderly-input="voice" role="tab" aria-selected="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                </svg>
-                <span>語音說話</span>
-              </button>
-              <button type="button" class="elderly-mode-btn" data-elderly-input="handwrite" role="tab" aria-selected="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 20h9"></path>
-                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                </svg>
-                <span>手寫輸入</span>
-              </button>
-            </div>
-
-            <!-- Step 1A: Voice Tap-to-Start / Tap-to-Stop -->
-            <div id="elderlyVoiceBox" class="elderly-stage">
-              <div id="mainRecPrompt" class="elderly-section-label">有咩想交代工人姐姐？</div>
-              <div id="mainRecTimer" class="elderly-rec-timer hidden">00:00</div>
-
-              <div id="mainRecordRing" class="record-ring-box">
-                <div class="pulse-circle"></div>
-                <div class="pulse-circle pulse-delay"></div>
-                <button type="button" id="mainRecordBtn" class="elderly-circle-btn" aria-pressed="false">
-                  <span id="mainRecordIcon" class="circle-btn-icon" aria-hidden="true"></span>
-                  <span id="mainRecordLabel">點一下說話</span>
-                </button>
-              </div>
-
-              <div id="mainWaveBars" class="voice-wave-bars hidden" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-
-              <p id="mainRecordHint" class="elderly-hint-text">點一下開始錄音</p>
-            </div>
-
-            <!-- Step 1B: Handwriting Canvas Pad -->
-            <div id="elderlyHandwriteBox" class="elderly-stage hidden">
-              <div class="elderly-section-label">用手指喺格仔寫字</div>
-              <div class="handwrite-pad-card">
-                <div class="canvas-wrap" id="mainCanvasWrap">
-                  <div class="canvas-watermark" id="mainCanvasWatermark">喺呢度寫字</div>
-                  <canvas id="mainHandwriteCanvas" class="handwrite-canvas" aria-label="手寫輸入區"></canvas>
-                </div>
-                <div class="handwrite-meta">
-                  <span id="mainStrokeInfo">未開始書寫</span>
-                  <span id="mainHwError" class="hw-error-text hidden">請先寫字呀</span>
-                </div>
-              </div>
-              <div class="elderly-btn-row">
-                <button type="button" id="mainClearCanvasBtn" class="elderly-action-btn secondary">清除重寫</button>
-                <button type="button" id="mainRecognizeCanvasBtn" class="elderly-action-btn primary">寫好辨識</button>
-              </div>
-            </div>
-
-            <!-- Step 1C: Processing Overlay State -->
-            <div id="elderlyProcessingBox" class="elderly-stage hidden">
-              <div class="processing-card">
-                <div class="spinner-ring" aria-hidden="true"></div>
-                <div id="elderlyProcessingText" class="processing-title">正在聽清楚你講咩…</div>
-                <p class="processing-sub">請稍等一陣</p>
-              </div>
-            </div>
-
-            <!-- Step 2: Confirmation Card with Auto Voice Readback -->
-            <div id="elderlyConfirmBox" class="elderly-stage hidden">
-              <div class="elderly-card confirm-card">
-                <div class="elderly-card-header" id="elderlyConfirmHeader">我聽到的指令</div>
-                <div class="elderly-card-text" id="elderlyConfirmText"></div>
-                <button type="button" id="elderlyReplayConfirmBtn" class="elderly-replay-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                  </svg>
-                  <span>再聽一次</span>
-                </button>
-              </div>
-
-              <div class="elderly-btn-row">
-                <button type="button" id="elderlyRetryBtn" class="elderly-action-btn secondary">↻ 講多次</button>
-                <button type="button" id="elderlyConfirmSendBtn" class="elderly-action-btn confirm">✓ 啱，傳送</button>
-              </div>
-            </div>
-
-            <!-- Step 3: Dedicated 5-Second Sending Confirmation Screen -->
-            <div id="elderlySentBox" class="elderly-stage hidden">
-              <div class="elderly-done-banner">
-                <div class="done-check-circle" aria-hidden="true">
+            <div id="termsBox" class="terms-row">
+              <label class="terms-label" for="termsCheckbox">
+                <input type="checkbox" id="termsCheckbox" class="terms-native-sr" />
+                <span class="terms-custom-check" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
-                </div>
-                <div class="elderly-done-title" id="elderlySentTitle">已傳送畀工人姐姐！</div>
-                <div class="elderly-done-quote" id="elderlySentQuote"></div>
-                <div class="countdown-box">
-                  <div class="countdown-text" id="elderlyCountdownText">5 秒後自動返回主畫面</div>
-                  <div class="countdown-track">
-                    <div class="countdown-fill" id="elderlyCountdownBar"></div>
-                  </div>
-                </div>
-                <button type="button" id="elderlySentReturnBtn" class="elderly-action-btn secondary full-width-btn">
-                  立即返回
-                </button>
-              </div>
+                </span>
+                <span class="terms-copy">
+                  我已閱讀並同意
+                  <button type="button" class="inline-text-btn" data-open-terms="service">服務條款</button>
+                  及
+                  <button type="button" class="inline-text-btn" data-open-terms="privacy">私隱聲明</button>
+                </span>
+              </label>
+              <p id="termsErrorMsg" class="terms-error hidden">請先閱讀並勾選同意條款，即可登入。</p>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn-primary">
+              進入陳氏家庭
+            </button>
+
+            <p class="login-meta">已依香港《個人資料（私隱）條例》原則設計 · 僅作日常溝通輔助</p>
+          </form>
+        </div>
+      </main>
+
+      <!-- SCREEN 1: ROLE SELECTION -->
+      <main id="screen-roles" class="screen role-screen hidden">
+        <div class="role-top-row">
+          <span class="account-pill" id="familyAccountChip">陳氏家庭 · +852 9123 4567</span>
+          <div class="role-top-actions">
+            <button type="button" class="ghost-link-btn" data-open-terms="service">條款</button>
+            <button type="button" class="ghost-link-btn" id="logoutBtn">登出</button>
+          </div>
+        </div>
+
+        <div class="role-heading">
+          <div class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="15" fill="#C8613A"></rect>
+              <path d="M24 34.5S13.5 27.8 13.5 20.5a6.2 6.2 0 0 1 10.5-4.4 6.2 6.2 0 0 1 10.5 4.4C34.5 27.8 24 34.5 24 34.5z" fill="#FCF9F2"></path>
+            </svg>
+          </div>
+          <h2 class="editorial-title">歡迎回來</h2>
+          <p class="editorial-subtitle">請選擇你在家中的身份</p>
+        </div>
+
+        <div class="role-list">
+          <button type="button" class="role-card role-elderly" data-select-role="elderly">
+            <div class="role-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </div>
+            <div class="role-copy">
+              <span class="role-name">我係長者</span>
+              <span class="role-desc">點一下講粵語、手寫，大字語音播報</span>
+            </div>
+            <span class="role-unread hidden" id="roleBadge-elderly">0</span>
+          </button>
+
+          <button type="button" class="role-card role-helper" data-select-role="helper">
+            <div class="role-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M8.5 12.5l2.5 2.5 4.8-5"></path>
+              </svg>
+            </div>
+            <div class="role-copy">
+              <span class="role-name">I am helper</span>
+              <span class="role-desc">English · Tagalog · Bahasa Indonesia</span>
+            </div>
+            <span class="role-unread hidden" id="roleBadge-helper">0</span>
+          </button>
+
+          <button type="button" class="role-card role-family" data-select-role="family">
+            <div class="role-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div class="role-copy">
+              <span class="role-name">我是家人</span>
+              <span class="role-desc">今日照護進度環、歷史紀錄與家庭空間</span>
+            </div>
+            <span class="role-unread hidden" id="roleBadge-family">0</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- SCREEN 2: AUTHENTIC CONSUMER WORKSPACE -->
+      <div id="screen-workspace" class="workspace hidden">
+        <!-- Pure App Header (Adapts per Role — Zero Developer Switchers) -->
+        <header id="appHeader" class="app-header">
+          <!-- Elderly Header -->
+          <div id="header-elderly" class="header-inner header-elderly hidden">
+            <span class="elderly-greeting">陳婆婆，你好</span>
+            <div class="elderly-header-pills">
+              <button type="button" id="ttsToggleBtn" class="elderly-top-pill active" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <span id="ttsToggleLabel">語音開</span>
+              </button>
+              <button type="button" id="elderlyListenGuideBtn" class="elderly-top-pill guide-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+                <span>聽點用</span>
+              </button>
             </div>
           </div>
 
-          <!-- MODE 2: DIRECT FULL-SCREEN QUESTION POPUP (No Extra Tap Needed!) -->
-          <div id="elderlyDirectQuestionMode" class="elderly-direct-popup hidden">
-            <div class="elderly-popup-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Helper & Family Header -->
+          <div id="header-standard" class="header-inner hidden">
+            <div class="greeting-stack">
+              <span class="greeting-date" id="appHeaderDate">今日照護</span>
+              <h1 class="greeting-title" id="appHeaderGreeting">早安，陳小姐</h1>
+            </div>
+            <button type="button" id="notifBellBtn" class="bell-btn" aria-label="通知中心">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                 <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
               </svg>
-              <span>工人姐姐有嘢問你</span>
+              <span id="notifBadge" class="bell-badge hidden">0</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- TAB 1: MAIN VIEW -->
+        <section id="tab-main" class="tab-panel active">
+          <!-- 1A. ELDERLY VIEW (High-contrast, ≥24px copy, ≥64px buttons) -->
+          <div id="view-elderly" class="elderly-view hidden">
+            <!-- Speaking Visualizer Banner -->
+            <div id="elderlySpeakingBanner" class="speaking-banner hidden" role="status" aria-live="polite">
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span id="elderlySpeakingText">正在為你讀出…</span>
             </div>
 
-            <div id="elderlyDynamicQuestionText" class="elderly-popup-question">
-              工人姐姐問你：你想買邊一隻呀？
-            </div>
-
-            <div id="elderlyDemoOriginNote" class="elderly-demo-note hidden">
-              演示版直出外傭原文 · 正式版由 AI 自動翻譯成粵語
-            </div>
-
-            <button type="button" id="qReplayQuestionBtn" class="elderly-replay-btn amber-replay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-              </svg>
-              <span>再聽一次問題</span>
+            <!-- Persistent shortcut banner if elder deferred pending question(s) -->
+            <button type="button" id="elderlyPendingBanner" class="elderly-pending-bar hidden">
+              <span id="elderlyPendingBannerText">工人姐姐等緊你回覆，點此答覆 →</span>
             </button>
 
-            <!-- Reply Input Mode Switcher -->
-            <div id="qInputSwitcher" class="elderly-input-switcher amber-switcher" role="tablist" aria-label="回覆方式">
-              <button type="button" class="elderly-mode-btn active" data-q-input="voice" role="tab" aria-selected="true">
-                <span>語音答覆</span>
-              </button>
-              <button type="button" class="elderly-mode-btn" data-q-input="handwrite" role="tab" aria-selected="false">
-                <span>手寫答覆</span>
-              </button>
-            </div>
-
-            <!-- Question Voice Reply (Tap to Start/Stop) -->
-            <div id="qVoiceBox" class="elderly-stage">
-              <div id="qRecTimer" class="elderly-rec-timer hidden">00:00</div>
-              <div id="qRecordRing" class="record-ring-box record-ring-sm">
-                <div class="pulse-circle"></div>
-                <div class="pulse-circle pulse-delay"></div>
-                <button type="button" id="qRecordBtn" class="elderly-circle-btn circle-btn-sm" aria-pressed="false">
-                  <span id="qRecordIcon" class="circle-btn-icon" aria-hidden="true"></span>
-                  <span id="qRecordLabel">點一下答覆</span>
+            <!-- MODE 1: STANDARD INSTRUCTION INPUT -->
+            <div id="elderlyMainMode" class="elderly-mode-wrap">
+              <!-- Input Switcher -->
+              <div id="elderlyInputSwitcher" class="elderly-seg" role="tablist" aria-label="輸入方式">
+                <button type="button" class="elderly-seg-btn active" data-elderly-input="voice" role="tab" aria-selected="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  </svg>
+                  <span>語音講</span>
+                </button>
+                <button type="button" class="elderly-seg-btn" data-elderly-input="handwrite" role="tab" aria-selected="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                  </svg>
+                  <span>手寫字</span>
                 </button>
               </div>
-              <p id="qRecordHint" class="elderly-hint-text">點一下開始，講完再按停止</p>
-            </div>
 
-            <!-- Question Handwriting Reply -->
-            <div id="qHandwriteBox" class="elderly-stage hidden">
-              <div class="handwrite-pad-card">
-                <div class="canvas-wrap canvas-wrap-sm" id="qCanvasWrap">
-                  <div class="canvas-watermark" id="qCanvasWatermark">喺呢度手寫答覆</div>
-                  <canvas id="qHandwriteCanvas" class="handwrite-canvas" aria-label="手寫答覆區"></canvas>
+              <!-- Step 1A: Tap-to-Start / Tap-to-Stop Voice -->
+              <div id="elderlyVoiceBox" class="elderly-stage">
+                <div id="mainRecPrompt" class="elderly-prompt">有咩想交代工人姐姐？</div>
+                <div id="mainRecTimer" class="elderly-timer hidden">00:00</div>
+
+                <div id="mainRecordRing" class="record-ring">
+                  <div class="pulse-ring"></div>
+                  <div class="pulse-ring delay"></div>
+                  <button type="button" id="mainRecordBtn" class="record-circle-btn" aria-pressed="false">
+                    <span id="mainRecordIcon" class="record-btn-icon" aria-hidden="true"></span>
+                    <span id="mainRecordLabel">點一下講</span>
+                  </button>
                 </div>
-                <div class="handwrite-meta">
-                  <span id="qStrokeInfo">未開始書寫</span>
-                  <span id="qHwError" class="hw-error-text hidden">請先寫字呀</span>
+
+                <div id="mainWaveBars" class="wave-bars hidden" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
-              </div>
-              <div class="elderly-btn-row">
-                <button type="button" id="qClearCanvasBtn" class="elderly-action-btn secondary">清除重寫</button>
-                <button type="button" id="qRecognizeCanvasBtn" class="elderly-action-btn primary">寫好辨識</button>
-              </div>
-            </div>
 
-            <!-- Question Processing -->
-            <div id="qProcessingBox" class="elderly-stage hidden">
-              <div class="processing-card">
-                <div class="spinner-ring" aria-hidden="true"></div>
-                <div id="qProcessingText" class="processing-title">正在辨識你嘅答覆…</div>
+                <p id="mainRecordHint" class="elderly-hint">點一下開始，講完再按停</p>
               </div>
-            </div>
 
-            <!-- Question Confirm Reply with Auto Readback -->
-            <div id="qConfirmBox" class="elderly-stage hidden">
-              <div class="elderly-card confirm-card">
-                <div class="elderly-card-header" id="qConfirmHeader">我聽到你講</div>
-                <div id="qHeardReplyText" class="elderly-card-text"></div>
-                <button type="button" id="qReplayReplyBtn" class="elderly-replay-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                  </svg>
-                  <span>再聽一次答覆</span>
-                </button>
-              </div>
-              <div class="elderly-btn-row">
-                <button type="button" id="qRetryBtn" class="elderly-action-btn secondary">↻ 講多次</button>
-                <button type="button" id="qSendBtn" class="elderly-action-btn confirm">✓ 傳送</button>
-              </div>
-            </div>
-
-            <!-- Question Sent 5-Second Countdown -->
-            <div id="qSentBox" class="elderly-stage hidden">
-              <div class="elderly-done-banner">
-                <div class="done-check-circle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </div>
-                <div class="elderly-done-title">已回覆工人姐姐！</div>
-                <div class="elderly-done-quote" id="qSentQuote"></div>
-                <div class="countdown-box">
-                  <div class="countdown-text" id="qCountdownText">5 秒後自動返回主畫面</div>
-                  <div class="countdown-track">
-                    <div class="countdown-fill" id="qCountdownBar"></div>
+              <!-- Step 1B: Xuan Paper Handwriting Pad (with Undo Stroke) -->
+              <div id="elderlyHandwriteBox" class="elderly-stage hidden">
+                <div class="elderly-prompt">用手指喺宣紙格寫字</div>
+                <div class="xuan-card">
+                  <div class="xuan-canvas-wrap" id="mainCanvasWrap">
+                    <div class="xuan-watermark" id="mainCanvasWatermark">喺呢度寫字</div>
+                    <canvas id="mainHandwriteCanvas" class="xuan-canvas" aria-label="手寫輸入區"></canvas>
+                  </div>
+                  <div class="xuan-meta">
+                    <span id="mainStrokeInfo">未開始書寫</span>
+                    <span id="mainHwError" class="hw-error hidden">請先寫字呀</span>
                   </div>
                 </div>
-                <button type="button" id="qSentReturnBtn" class="elderly-action-btn secondary full-width-btn">
-                  立即返回
+                <div class="elderly-hw-actions">
+                  <button type="button" id="mainUndoStrokeBtn" class="e-btn e-btn-soft">退回一筆</button>
+                  <button type="button" id="mainClearCanvasBtn" class="e-btn e-btn-soft">重寫</button>
+                  <button type="button" id="mainRecognizeCanvasBtn" class="e-btn e-btn-brand">寫好辨識</button>
+                </div>
+              </div>
+
+              <!-- Step 1C: Processing -->
+              <div id="elderlyProcessingBox" class="elderly-stage hidden">
+                <div class="e-surface e-processing">
+                  <div class="soft-spinner" aria-hidden="true"></div>
+                  <div id="elderlyProcessingText" class="e-processing-title">正在聽清楚你講咩…</div>
+                  <p class="e-processing-sub">請稍等一陣</p>
+                </div>
+              </div>
+
+              <!-- Step 2: Confirm with Auto Voice Readback -->
+              <div id="elderlyConfirmBox" class="elderly-stage hidden">
+                <div class="e-surface e-confirm-card">
+                  <div class="e-card-kicker" id="elderlyConfirmHeader">我聽到的指令</div>
+                  <div class="e-card-quote" id="elderlyConfirmText"></div>
+                  <button type="button" id="elderlyReplayConfirmBtn" class="e-replay-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <span>再聽一次</span>
+                  </button>
+                </div>
+                <div class="e-btn-row">
+                  <button type="button" id="elderlyRetryBtn" class="e-btn e-btn-soft">講多次</button>
+                  <button type="button" id="elderlyConfirmSendBtn" class="e-btn e-btn-green">啱，傳送</button>
+                </div>
+              </div>
+
+              <!-- Step 3: 5-Second Circular Ring Countdown Sent Screen -->
+              <div id="elderlySentBox" class="elderly-stage hidden">
+                <div class="e-surface e-sent-card">
+                  <div class="sent-ring-wrap">
+                    <svg class="sent-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle class="sent-ring-track" cx="50" cy="50" r="42"></circle>
+                      <circle class="sent-ring-progress" id="elderlyRingProgress" cx="50" cy="50" r="42"></circle>
+                    </svg>
+                    <div class="sent-ring-center">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="e-sent-title">已傳送畀工人姐姐</div>
+                  <div class="e-sent-quote" id="elderlySentQuote"></div>
+                  <div class="e-countdown-label" id="elderlyCountdownText">5 秒後自動返回</div>
+                  <button type="button" id="elderlySentReturnBtn" class="e-btn e-btn-soft e-btn-full">
+                    立即返回
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE 2: DIRECT FULL-SCREEN QUESTION QUEUE POPUP -->
+            <div id="elderlyDirectQuestionMode" class="elderly-q-card hidden">
+              <div class="e-q-top">
+                <span class="e-q-badge">工人姐姐問緊你</span>
+                <span id="eQueuePill" class="e-q-queue hidden">第 1 題 / 共 2 題</span>
+              </div>
+
+              <div id="elderlyDynamicQuestionText" class="e-q-question"></div>
+              <div id="elderlyDemoOriginNote" class="e-q-demo-note hidden">
+                原文直出 · 正式版由系統轉為粵語朗讀
+              </div>
+
+              <button type="button" id="qReplayQuestionBtn" class="e-replay-btn amber-replay">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <span>再聽一次問題</span>
+              </button>
+
+              <div id="qInputSwitcher" class="elderly-seg amber-seg" role="tablist" aria-label="回覆方式">
+                <button type="button" class="elderly-seg-btn active" data-q-input="voice" role="tab" aria-selected="true">
+                  <span>語音答覆</span>
+                </button>
+                <button type="button" class="elderly-seg-btn" data-q-input="handwrite" role="tab" aria-selected="false">
+                  <span>手寫答覆</span>
                 </button>
               </div>
+
+              <!-- Question Voice Reply -->
+              <div id="qVoiceBox" class="elderly-stage">
+                <div id="qRecTimer" class="elderly-timer hidden">00:00</div>
+                <div id="qRecordRing" class="record-ring record-ring-sm">
+                  <div class="pulse-ring"></div>
+                  <div class="pulse-ring delay"></div>
+                  <button type="button" id="qRecordBtn" class="record-circle-btn record-circle-sm" aria-pressed="false">
+                    <span id="qRecordIcon" class="record-btn-icon" aria-hidden="true"></span>
+                    <span id="qRecordLabel">點一下答</span>
+                  </button>
+                </div>
+                <p id="qRecordHint" class="elderly-hint elderly-hint-sm">點一下開始，講完再按停</p>
+              </div>
+
+              <!-- Question Handwriting Reply -->
+              <div id="qHandwriteBox" class="elderly-stage hidden">
+                <div class="xuan-card">
+                  <div class="xuan-canvas-wrap xuan-sm" id="qCanvasWrap">
+                    <div class="xuan-watermark" id="qCanvasWatermark">寫低你嘅答覆</div>
+                    <canvas id="qHandwriteCanvas" class="xuan-canvas" aria-label="手寫答覆區"></canvas>
+                  </div>
+                  <div class="xuan-meta">
+                    <span id="qStrokeInfo">未開始書寫</span>
+                    <span id="qHwError" class="hw-error hidden">請先寫字呀</span>
+                  </div>
+                </div>
+                <div class="elderly-hw-actions">
+                  <button type="button" id="qUndoStrokeBtn" class="e-btn e-btn-soft">退回</button>
+                  <button type="button" id="qClearCanvasBtn" class="e-btn e-btn-soft">重寫</button>
+                  <button type="button" id="qRecognizeCanvasBtn" class="e-btn e-btn-brand">辨識</button>
+                </div>
+              </div>
+
+              <!-- Question Processing -->
+              <div id="qProcessingBox" class="elderly-stage hidden">
+                <div class="e-surface e-processing e-processing-sm">
+                  <div class="soft-spinner" aria-hidden="true"></div>
+                  <div id="qProcessingText" class="e-processing-title">正在辨識你嘅答覆…</div>
+                </div>
+              </div>
+
+              <!-- Question Confirm -->
+              <div id="qConfirmBox" class="elderly-stage hidden">
+                <div class="e-surface e-confirm-card">
+                  <div class="e-card-kicker" id="qConfirmHeader">我聽到你講</div>
+                  <div id="qHeardReplyText" class="e-card-quote"></div>
+                  <button type="button" id="qReplayReplyBtn" class="e-replay-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <span>再聽一次</span>
+                  </button>
+                </div>
+                <div class="e-btn-row">
+                  <button type="button" id="qRetryBtn" class="e-btn e-btn-soft">講多次</button>
+                  <button type="button" id="qSendBtn" class="e-btn e-btn-green">傳送回覆</button>
+                </div>
+              </div>
+
+              <!-- Question Sent 5s Circular Ring -->
+              <div id="qSentBox" class="elderly-stage hidden">
+                <div class="e-surface e-sent-card e-sent-compact">
+                  <div class="sent-ring-wrap sent-ring-sm">
+                    <svg class="sent-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle class="sent-ring-track" cx="50" cy="50" r="42"></circle>
+                      <circle class="sent-ring-progress" id="qRingProgress" cx="50" cy="50" r="42"></circle>
+                    </svg>
+                    <div class="sent-ring-center">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="e-sent-title">已回覆工人姐姐</div>
+                  <div class="e-sent-quote" id="qSentQuote"></div>
+                  <div class="e-countdown-label" id="qCountdownText">5 秒後自動返回</div>
+                  <button type="button" id="qSentReturnBtn" class="e-btn e-btn-soft e-btn-full">
+                    立即返回
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" id="deferQuestionBtn" class="e-defer-btn">
+                陣間先答，返去講其他嘢
+              </button>
+            </div>
+          </div>
+
+          <!-- 1B. HELPER VIEW (Things 3 Minimal Editorial Task Groups) -->
+          <div id="view-helper" class="helper-view hidden">
+            <div class="helper-toolbar">
+              <div class="lang-seg" role="group" aria-label="Language">
+                <button type="button" class="lang-seg-btn active" data-lang="en">English</button>
+                <button type="button" class="lang-seg-btn" data-lang="tl">Tagalog</button>
+                <button type="button" class="lang-seg-btn" data-lang="id">Indonesia</button>
+              </div>
+              <button type="button" id="openHelperGuideBtn" class="guide-pill-btn">
+                <span class="guide-dot">?</span>
+                <span id="helperGuideBtnText">Guide</span>
+              </button>
             </div>
 
-            <button type="button" id="deferQuestionBtn" class="elderly-defer-link">
-              暫時返去講其他嘢
+            <!-- Quiet semantic legend strip -->
+            <div class="quiet-legend" aria-label="Color guide">
+              <span class="q-leg"><i class="dot amber"></i><span id="legendConfirm">Needs Check</span></span>
+              <span class="q-leg"><i class="dot slate"></i><span id="legendToday">To Do</span></span>
+              <span class="q-leg"><i class="dot sage"></i><span id="legendDone">Done</span></span>
+            </div>
+
+            <!-- Grouped Lists rendered cleanly by app.js -->
+            <div id="helperGroupsContainer" class="task-groups"></div>
+          </div>
+
+          <!-- 1C. FAMILY VIEW (100% Traditional Chinese + Apple Health Progress Ring) -->
+          <div id="view-family" class="family-view hidden">
+            <div class="family-hero-card">
+              <div class="family-ring-wrap">
+                <svg class="progress-ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                  <circle class="progress-ring-bg" cx="56" cy="56" r="46"></circle>
+                  <circle class="progress-ring-fg" id="famProgressRing" cx="56" cy="56" r="46"></circle>
+                </svg>
+                <div class="progress-ring-center">
+                  <span class="ring-big-num" id="famRingNum">2/5</span>
+                  <span class="ring-sub-lbl">已完成</span>
+                </div>
+              </div>
+
+              <div class="family-hero-stats">
+                <div class="hero-stat-row">
+                  <span class="stat-dot sage"></span>
+                  <span class="stat-name">已完成</span>
+                  <strong class="stat-val" id="famCountDone">2</strong>
+                </div>
+                <div class="hero-stat-row">
+                  <span class="stat-dot slate"></span>
+                  <span class="stat-name">進行中</span>
+                  <strong class="stat-val" id="famCountProceeding">2</strong>
+                </div>
+                <div class="hero-stat-row">
+                  <span class="stat-dot amber"></span>
+                  <span class="stat-name">待澄清</span>
+                  <strong class="stat-val" id="famCountUnclear">1</strong>
+                </div>
+              </div>
+            </div>
+            <p id="familySummaryLine" class="family-summary-caption"></p>
+
+            <div class="list-section-head">
+              <h2 class="section-label">今日指令進度</h2>
+              <span class="section-meta-text" id="familyTotalLabel">共 5 項</span>
+            </div>
+            <div id="familyTaskContainer" class="editorial-task-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: HISTORY RECORD (Deduplicated Closed-Loop + Elderly Audio Mode) -->
+        <section id="tab-history" class="tab-panel">
+          <div class="panel-header-inline">
+            <h2 id="historyPageTitle" class="section-title">歷史紀錄</h2>
+          </div>
+
+          <div id="historyFilterBar" class="seg-filter" role="group" aria-label="篩選紀錄">
+            <button type="button" class="seg-filter-btn active" data-history-filter="all">
+              <span id="filterAllLabel">全部</span>
+              <span class="seg-count" id="filterAllCount">0</span>
+            </button>
+            <button type="button" class="seg-filter-btn" data-history-filter="proceeding">
+              <span id="filterProceedingLabel">進行中</span>
+              <span class="seg-count" id="filterProceedingCount">0</span>
+            </button>
+            <button type="button" class="seg-filter-btn" data-history-filter="completed">
+              <span id="filterCompletedLabel">已完成</span>
+              <span class="seg-count" id="filterCompletedCount">0</span>
             </button>
           </div>
+
+          <div id="historyListContainer" class="history-stack"></div>
+        </section>
+
+        <!-- TAB 3: FAMILY SPACE (Refined Editorial Explore Cards) -->
+        <section id="tab-space" class="tab-panel">
+          <h2 id="spacePageTitle" class="section-title">家庭空間</h2>
+          <p id="spacePageSubtitle" class="panel-subtitle">為陳氏家庭預留的貼心照護延伸工具</p>
+          <div id="spaceModulesContainer" class="space-grid"></div>
+        </section>
+
+        <!-- Floating Undo Toast (Helper) -->
+        <div id="undoToast" class="undo-toast hidden" role="status" aria-live="polite">
+          <span id="undoToastText">Marked as done</span>
+          <button type="button" id="undoToastBtn" class="undo-toast-btn">Undo</button>
         </div>
 
-        <!-- 1B. HELPER VIEW (外傭端 — Multilingual, Clear Color Legend, Guide Modal, Undo) -->
-        <div id="view-helper" class="hidden role-pane">
-          <div class="helper-top-row">
-            <div class="lang-bar" role="group" aria-label="Language switcher">
-              <button type="button" class="lang-btn active" data-lang="en">English</button>
-              <button type="button" class="lang-btn" data-lang="tl">Tagalog</button>
-              <button type="button" class="lang-btn" data-lang="id">Indonesia</button>
+        <!-- STANDARD 3-TAB BOTTOM BAR (Helper & Family) -->
+        <nav id="mainBottomNav" class="bottom-nav" aria-label="主導覽列">
+          <button type="button" class="bottom-nav-btn active" data-tab="main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span id="tabLabelMain">今日照護</span>
+          </button>
+          <button type="button" class="bottom-nav-btn" data-tab="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+            <span id="tabLabelHistory">歷史紀錄</span>
+          </button>
+          <button type="button" class="bottom-nav-btn" data-tab="space">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20v-9.5z"></path>
+              <path d="M9 21.5v-7h6v7"></path>
+            </svg>
+            <span id="tabLabelSpace">家庭空間</span>
+          </button>
+        </nav>
+
+        <!-- OVERSIZED 2-BUTTON ELDERLY BOTTOM NAV (Accessible, Zero Mis-taps) -->
+        <nav id="elderlyBottomNav" class="elderly-bottom-nav hidden" aria-label="長者主導覽列">
+          <button type="button" class="elderly-nav-btn active" data-tab="main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            </svg>
+            <span>講指令</span>
+          </button>
+          <button type="button" class="elderly-nav-btn" data-tab="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span>聽紀錄</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- ====================================================================
+           BOTTOM SHEET 1: HELPER WELCOME GUIDE (Airbnb / Wise clean style)
+           ==================================================================== -->
+      <div id="helperGuideModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+        <div class="sheet-card">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-lang-mini" role="group" aria-label="Guide language">
+            <button type="button" class="mini-lang-btn active" data-lang="en">English</button>
+            <button type="button" class="mini-lang-btn" data-lang="tl">Tagalog</button>
+            <button type="button" class="mini-lang-btn" data-lang="id">Indonesia</button>
+          </div>
+          <h3 id="guideModalTitle" class="sheet-title">Welcome! Here is how it works</h3>
+          <p id="guideModalSubtitle" class="sheet-subtitle">Three simple steps to care for Grandma with confidence:</p>
+
+          <div class="welcome-steps">
+            <div class="welcome-step">
+              <div class="welcome-icon sage" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="welcome-copy">
+                <strong id="guideStep1Title">Tap the circle when done</strong>
+                <span id="guideStep1Desc">Changed your mind? Tap again or press Undo anytime.</span>
+              </div>
             </div>
-            <button type="button" id="openHelperGuideBtn" class="guide-open-btn" aria-label="Open guide">
-              <span class="guide-q-icon">?</span>
-              <span id="helperGuideBtnText">Guide</span>
-            </button>
-          </div>
 
-          <!-- Compact Persistent Color Legend -->
-          <div class="color-legend-strip" aria-label="Task status color legend">
-            <span class="legend-item">
-              <span class="legend-dot blue"></span>
-              <span id="legendProceeding">In Progress</span>
-            </span>
-            <span class="legend-item">
-              <span class="legend-dot amber"></span>
-              <span id="legendWaiting">Ask / Waiting</span>
-            </span>
-            <span class="legend-item">
-              <span class="legend-dot green"></span>
-              <span id="legendDone">Done / Replied</span>
-            </span>
-          </div>
-
-          <div class="section-heading-row">
-            <h2 id="helperTasksHeading" class="section-heading">Today's Tasks</h2>
-            <span id="helperProgressPill" class="progress-count-pill">2 / 4 Done</span>
-          </div>
-
-          <div id="helperTaskContainer" class="task-list"></div>
-
-          <!-- Bottom Clear Amber Unclear System Alert Card -->
-          <div class="unclear-system-card">
-            <div class="unclear-card-top">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                <line x1="12" y1="9" x2="12" y2="13"></line>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-              <span id="unclearAlertHeader">Unclear Instruction Alert</span>
+            <div class="welcome-step">
+              <div class="welcome-icon amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <div class="welcome-copy">
+                <strong id="guideStep2Title">Not sure? Tap "Ask Grandma"</strong>
+                <span id="guideStep2Desc">Type your question. It sends directly to Grandma's screen in amber.</span>
+              </div>
             </div>
-            <p id="unclearAlertBody" class="unclear-card-msg"></p>
-            <button type="button" id="unclearQuickAskBtn" class="unclear-quick-btn"></button>
+
+            <div class="welcome-step">
+              <div class="welcome-icon slate" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </div>
+              <div class="welcome-copy">
+                <strong id="guideStep3Title">Check the bell for replies</strong>
+                <span id="guideStep3Desc">You can ask multiple questions; each reply appears right on its card.</span>
+              </div>
+            </div>
           </div>
+
+          <button type="button" id="closeHelperGuideBtn" class="btn-primary">
+            Got it, start caring
+          </button>
         </div>
+      </div>
 
-        <!-- 1C. FAMILY VIEW (家人端 — 100% Traditional Chinese Read-Only Sync) -->
-        <div id="view-family" class="hidden role-pane">
-          <div class="family-summary-box">
-            <div class="family-summary-tag">家人端 · 今日照護即時摘要（只讀）</div>
-            <div class="family-metrics-grid">
-              <div class="metric-tile neutral">
-                <span class="metric-val" id="famCountTotal">4</span>
-                <span class="metric-lbl">今日指令</span>
-              </div>
-              <div class="metric-tile green">
-                <span class="metric-val" id="famCountDone">2</span>
-                <span class="metric-lbl">已完成</span>
-              </div>
-              <div class="metric-tile blue">
-                <span class="metric-val" id="famCountProceeding">2</span>
-                <span class="metric-lbl">進行中</span>
-              </div>
-              <div class="metric-tile amber">
-                <span class="metric-val" id="famCountUnclear">1</span>
-                <span class="metric-lbl">待澄清</span>
-              </div>
+      <!-- ====================================================================
+           BOTTOM SHEET 2: ASK GRANDMA (PURE TEXT INPUT, NO QUICK CHIPS)
+           ==================================================================== -->
+      <div id="askQuestionModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="askModalTitle">
+        <div class="sheet-card">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-head-row">
+            <h3 id="askModalTitle" class="sheet-title">Ask Grandma</h3>
+            <button type="button" id="closeAskModalXBtn" class="sheet-close-btn" aria-label="Close">✕</button>
+          </div>
+
+          <div class="ask-preview">
+            <div id="askModalTaskIcon" class="task-lead-icon" aria-hidden="true"></div>
+            <div class="ask-preview-copy">
+              <div id="askModalTaskTitle" class="ask-preview-title"></div>
+              <div id="askModalTaskTime" class="ask-preview-time"></div>
             </div>
-            <p id="familySummaryLine" class="family-summary-line">
-              今日共發出 4 項指令，已完成 2 項、進行中 2 項，其中 1 項待確認。
+          </div>
+
+          <form id="askQuestionForm" class="ask-form" novalidate>
+            <label class="field-group" for="askQuestionInput">
+              <span id="askInputLabel" class="field-label">Type your specific question for Grandma</span>
+              <textarea
+                id="askQuestionInput"
+                class="ask-textarea"
+                rows="4"
+                maxlength="200"
+                placeholder="Type your question here..."
+              ></textarea>
+            </label>
+            <div class="ask-meta-row">
+              <span id="askInputError" class="ask-error hidden">Please type your question before sending.</span>
+              <span id="askCharCount" class="ask-char-count">0 / 200</span>
+            </div>
+            <p id="askTranslateNote" class="ask-hint-copy">
+              EchoCare will translate your question into Cantonese and read it aloud to Grandma.
             </p>
-          </div>
-
-          <div class="section-heading-row">
-            <h2 class="section-heading">今日照護進度清單</h2>
-            <span class="readonly-header-chip">實時同步</span>
-          </div>
-          <div id="familyTaskContainer" class="task-list"></div>
-        </div>
-      </section>
-
-      <!-- TAB 2: COMPREHENSIVE HISTORY RECORD (Includes Live Proceeding Items) -->
-      <section id="tab-history" class="tab-panel">
-        <div class="section-heading-row">
-          <h2 id="historyPageTitle" class="section-heading">歷史紀錄</h2>
-        </div>
-        <div id="historyFilterBar" class="filter-bar" role="group" aria-label="篩選紀錄">
-          <button type="button" class="filter-pill active" data-history-filter="all">
-            <span id="filterAllLabel">全部</span>
-            <span class="filter-count" id="filterAllCount">0</span>
-          </button>
-          <button type="button" class="filter-pill" data-history-filter="proceeding">
-            <span id="filterProceedingLabel">進行中</span>
-            <span class="filter-count" id="filterProceedingCount">0</span>
-          </button>
-          <button type="button" class="filter-pill" data-history-filter="completed">
-            <span id="filterCompletedLabel">已完成</span>
-            <span class="filter-count" id="filterCompletedCount">0</span>
-          </button>
-        </div>
-        <div id="historyListContainer"></div>
-      </section>
-
-      <!-- TAB 3: FAMILY SPACE (Reserved Ecosystem Slots) -->
-      <section id="tab-space" class="tab-panel">
-        <h2 id="spacePageTitle" class="section-heading">家庭空間</h2>
-        <p id="spacePageSubtitle" class="space-intro-copy">
-          主功能專注於「今日照護」溝通；此分頁為未來家庭照護生態預留擴展位置。
-        </p>
-        <div id="spaceModulesContainer"></div>
-      </section>
-
-      <!-- Undo Action Toast (for Helper checkboxes) -->
-      <div id="undoToast" class="undo-toast hidden" role="status" aria-live="polite">
-        <span id="undoToastText">Marked as done</span>
-        <button type="button" id="undoToastBtn" class="undo-toast-btn">Undo</button>
-      </div>
-
-      <!-- FIXED BOTTOM TAB BAR -->
-      <nav class="bottom-tab-bar" aria-label="主導覽列">
-        <button type="button" class="bottom-tab-btn active" data-tab="main">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 11l3 3L22 4"></path>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-          </svg>
-          <span id="tabLabelMain">今日照護</span>
-        </button>
-
-        <button type="button" class="bottom-tab-btn" data-tab="history">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <polyline points="12 7 12 12 15 15"></polyline>
-          </svg>
-          <span id="tabLabelHistory">歷史紀錄</span>
-        </button>
-
-        <button type="button" class="bottom-tab-btn" data-tab="space">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-          <span id="tabLabelSpace">家庭空間</span>
-        </button>
-      </nav>
-    </div>
-
-    <!-- ======================================================================
-         MODAL 1: HELPER CLEAR INSTRUCTION GUIDE POPUP
-         ====================================================================== -->
-    <div id="helperGuideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
-      <div class="modal-card guide-modal-card">
-        <div class="modal-lang-mini" role="group" aria-label="Guide language">
-          <button type="button" class="mini-lang-btn active" data-lang="en">English</button>
-          <button type="button" class="mini-lang-btn" data-lang="tl">Tagalog</button>
-          <button type="button" class="mini-lang-btn" data-lang="id">Indonesia</button>
-        </div>
-
-        <h3 id="guideModalTitle" class="modal-title">Quick Guide for Helpers</h3>
-        <p id="guideModalSubtitle" class="modal-subtitle">Follow the 3 colors below to manage Grandma's tasks safely:</p>
-
-        <div class="guide-step-list">
-          <div class="guide-step-box step-green">
-            <div class="guide-step-num">1</div>
-            <div class="guide-step-text">
-              <strong id="guideStep1Title">Tap checkbox when finished</strong>
-              <span id="guideStep1Desc">Green means Done. Made a mistake? Tap the box again or press Undo anytime.</span>
+            <div class="sheet-btn-row">
+              <button type="button" id="cancelAskModalBtn" class="btn-secondary">Cancel</button>
+              <button type="submit" id="confirmAskModalBtn" class="btn-primary">Send to Grandma</button>
             </div>
-          </div>
-
-          <div class="guide-step-box step-amber">
-            <div class="guide-step-num">2</div>
-            <div class="guide-step-text">
-              <strong id="guideStep2Title">Not sure? Tap "Ask Grandma"</strong>
-              <span id="guideStep2Desc">Yellow means Waiting. The task moves to the top and notifies Grandma directly.</span>
-            </div>
-          </div>
-
-          <div class="guide-step-box step-blue">
-            <div class="guide-step-num">3</div>
-            <div class="guide-step-text">
-              <strong id="guideStep3Title">Watch the notification bell</strong>
-              <span id="guideStep3Desc">Blue means In Progress. When Grandma answers, her reply shows in green.</span>
-            </div>
-          </div>
+          </form>
         </div>
-
-        <button type="button" id="closeHelperGuideBtn" class="primary-cta-btn guide-cta-btn">
-          Got it, Start Working
-        </button>
       </div>
-    </div>
 
-    <!-- ======================================================================
-         MODAL 2: TERMS OF SERVICE & PRIVACY CLAUSES
-         ====================================================================== -->
-    <div id="termsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
-      <div class="modal-card terms-modal-card">
-        <div class="modal-header-row">
-          <h3 id="termsModalTitle" class="modal-title">服務條款與私隱聲明</h3>
-          <button type="button" id="closeTermsXBtn" class="modal-close-x" aria-label="關閉">✕</button>
+      <!-- ====================================================================
+           BOTTOM SHEET 3: TERMS & PRIVACY CLAUSES
+           ==================================================================== -->
+      <div id="termsModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+        <div class="sheet-card sheet-tall">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-head-row">
+            <h3 id="termsModalTitle" class="sheet-title">服務條款與私隱聲明</h3>
+            <button type="button" id="closeTermsXBtn" class="sheet-close-btn" aria-label="關閉">✕</button>
+          </div>
+          <div class="terms-scroll">
+            <section class="clause-item">
+              <h4>一、服務性質與非醫療聲明</h4>
+              <p>EchoCare 為家庭日常照護溝通輔助工具。所有語音轉寫、翻譯及提醒僅作協作參考，<strong>不構成任何醫療建議、診斷或急救指令</strong>。如遇緊急情況，請立即致電 999 或聯絡主診醫生。</p>
+            </section>
+            <section class="clause-item">
+              <h4>二、語音與手寫私隱保障（香港 PDPO）</h4>
+              <p>本版本所有模擬語音、手寫筆跡及紀錄僅暫存於瀏覽器記憶體，<strong>不會上傳至伺服器</strong>。正式產品將遵循香港《個人資料（私隱）條例》(PDPO) 實行加密保護與資料最小化原則。</p>
+            </section>
+            <section class="clause-item">
+              <h4>三、家庭角色權限說明</h4>
+              <p>長者可發出語音或手寫指令並回覆提問；外傭可管理任務、復原勾選及發送具體問題；家人可隨時查看今日進度與歷史閉環。</p>
+            </section>
+            <section class="clause-item">
+              <h4>四、撤回同意與刪除權利</h4>
+              <p>你可隨時於帳號設定撤回授權、查閱或要求永久刪除所有家庭照護紀錄與偏好設定。</p>
+            </section>
+          </div>
+          <button type="button" id="acceptTermsBtn" class="btn-primary">我已閱讀並同意</button>
         </div>
-
-        <div class="terms-scroll-body">
-          <section class="clause-block">
-            <h4>一、服務性質與非醫療聲明</h4>
-            <p>EchoCare 為家庭日常照護指令翻譯與溝通輔助工具。所有語音轉寫、翻譯及任務提醒均作日常協作參考，<strong>不構成任何醫療建議、診斷或急救指令</strong>。遇緊急情況請立即致電 999 或聯絡主診醫生。</p>
-          </section>
-
-          <section class="clause-block">
-            <h4>二、語音與手寫資料私隱（香港 PDPO）</h4>
-            <p>本演示版所有語音模擬、手寫筆跡及紀錄僅於裝置瀏覽器記憶體暫存，<strong>不會上傳至任何伺服器或第三方資料庫</strong>。正式版將依循香港《個人資料（私隱）條例》(PDPO) 實行端對端加密與最小化收集原則。</p>
-          </section>
-
-          <section class="clause-block">
-            <h4>三、家庭成員與外傭權限說明</h4>
-            <p>同一家庭帳號下，長者可發出語音/手寫指令及回覆提問；外傭可查看任務、勾選/撤銷完成並提出澄清；家人端則以只讀方式即時檢視今日進度及歷史紀錄。</p>
-          </section>
-
-          <section class="clause-block">
-            <h4>四、撤回同意與刪除資料權利</h4>
-            <p>使用者可隨時透過家庭帳號設定撤回授權、查閱或要求永久刪除相關語音紀錄及照護偏好設定。</p>
-          </section>
-        </div>
-
-        <button type="button" id="acceptTermsBtn" class="primary-cta-btn">
-          我已閱讀並同意條款
-        </button>
       </div>
-    </div>
 
-    <!-- ======================================================================
-         DRAWER / MODAL 3: NOTIFICATIONS CENTER
-         ====================================================================== -->
-    <div id="notifModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
-      <div class="modal-card notif-modal-card">
-        <div class="modal-header-row">
-          <h3 id="notifModalTitle" class="modal-title">通知中心</h3>
-          <button type="button" id="closeNotifXBtn" class="modal-close-x" aria-label="關閉">✕</button>
-        </div>
-        <div class="notif-toolbar">
-          <span id="notifSubtitleText" class="notif-sub-count">0 則未讀</span>
-          <button type="button" id="markAllReadBtn" class="text-utility-btn">全部標為已讀</button>
-        </div>
-        <div id="notifListContainer" class="notif-list"></div>
-      </div>
-    </div>
-
-    <!-- ======================================================================
-         MODAL 4: HELPER "ASK GRANDMA" PURE TEXT INPUT MODAL
-         ====================================================================== -->
-    <div id="askQuestionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="askModalTitle">
-      <div class="modal-card ask-modal-card">
-        <div class="modal-header-row">
-          <h3 id="askModalTitle" class="modal-title">Ask Grandma</h3>
-          <button type="button" id="closeAskModalXBtn" class="modal-close-x" aria-label="Close">✕</button>
-        </div>
-
-        <div class="ask-task-preview">
-          <div id="askModalTaskIcon" class="task-icon-box" aria-hidden="true"></div>
-          <div class="ask-task-preview-text">
-            <div id="askModalTaskTitle" class="ask-task-title"></div>
-            <div id="askModalTaskTime" class="ask-task-time"></div>
+      <!-- ====================================================================
+           BOTTOM SHEET 4: ACTIONABLE NOTIFICATIONS
+           ==================================================================== -->
+      <div id="notifModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+        <div class="sheet-card sheet-tall">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-head-row">
+            <h3 id="notifModalTitle" class="sheet-title">通知中心</h3>
+            <button type="button" id="closeNotifXBtn" class="sheet-close-btn" aria-label="關閉">✕</button>
           </div>
+          <div class="notif-subbar">
+            <span id="notifSubtitleText" class="notif-count">0 則未讀</span>
+            <button type="button" id="markAllReadBtn" class="ghost-link-btn">全部標為已讀</button>
+          </div>
+          <div id="notifListContainer" class="notif-list"></div>
         </div>
-
-        <form id="askQuestionForm" class="ask-form" novalidate>
-          <label class="field-group" for="askQuestionInput">
-            <span id="askInputLabel" class="field-label">Type your specific question for Grandma</span>
-            <textarea
-              id="askQuestionInput"
-              class="ask-textarea"
-              rows="4"
-              maxlength="200"
-              placeholder="e.g. Which drawer is the medical card in?"
-            ></textarea>
-          </label>
-
-          <div class="ask-input-meta">
-            <span id="askInputError" class="ask-error-text hidden">Please type your question before sending.</span>
-            <span id="askCharCount" class="ask-char-count">0 / 200</span>
-          </div>
-
-          <div id="askTranslateNote" class="ask-translate-note">
-            AI will automatically translate your question into Cantonese and read it aloud to Grandma.
-          </div>
-
-          <div class="modal-btn-row">
-            <button type="button" id="cancelAskModalBtn" class="secondary-cta-btn">Cancel</button>
-            <button type="submit" id="confirmAskModalBtn" class="primary-cta-btn">Send to Grandma</button>
-          </div>
-        </form>
       </div>
     </div>
   </div>
