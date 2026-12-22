@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#F6F4EF" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%23C8613A'/%3E%3Cpath d='M24 34.5S13.5 27.8 13.5 20.5a6.2 6.2 0 0 1 10.5-4.4 6.2 6.2 0 0 1 10.5 4.4C34.5 27.8 24 34.5 24 34.5z' fill='%23FCF9F2'/%3E%3C/svg%3E" />
-  <meta name="description" content="EchoCare — 溫潤溫暖的粵語長者家庭照護指令助手，連結長者、外傭與家人。" />
+  <meta name="theme-color" content="#F2F4F8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='13' fill='%23FFFFFF' stroke='%23E2E8F0' stroke-width='2'/%3E%3Cpath d='M24 34.5S13.5 27.6 13.5 20.4a6.1 6.1 0 0 1 10.5-4.3 6.1 6.1 0 0 1 10.5 4.3C34.5 27.6 24 34.5 24 34.5z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <meta name="description" content="EchoCare — 清新極簡的粵語長者家庭照護指令助手，連結長者、外傭與家人。" />
   <title>EchoCare · 粵語長者照護指令助手</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -58,38 +58,46 @@
         <div class="login-inner">
           <div class="login-hero">
             <div class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="15" fill="#C8613A"></rect>
-                <path d="M24 34.5S13.5 27.8 13.5 20.5a6.2 6.2 0 0 1 10.5-4.4 6.2 6.2 0 0 1 10.5 4.4C34.5 27.8 24 34.5 24 34.5z" fill="#FCF9F2"></path>
-                <path d="M18.8 23.2c1.4-2.1 3.3-2.1 4.6 0s3.4 2.1 5.2 0" stroke="#C8613A" stroke-width="2.2" stroke-linecap="round"></path>
+              <svg viewBox="0 0 68 68" fill="none">
+                <defs>
+                  <linearGradient id="echoGradMain" x1="12" y1="12" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#007AFF" />
+                    <stop offset="100%" stop-color="#06B6D4" />
+                  </linearGradient>
+                </defs>
+                <rect width="68" height="68" rx="18" fill="#FFFFFF" />
+                <path d="M34 49.5S18 39.2 18 28.4a9.2 9.2 0 0 1 16-6.2 9.2 9.2 0 0 1 16 6.2C50 39.2 34 49.5 34 49.5z" fill="url(#echoGradMain)" />
+                <path d="M23.5 31.8h4.2l2.6-5.2 3.8 9.2 2.9-5.8 2 1.8h5.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
             <h1 class="brand-wordmark">EchoCare</h1>
-            <p class="brand-tagline">讓粵語指令，溫柔傳達到家人與照護者手中</p>
+            <p class="brand-tagline">讓粵語照護指令，清晰即時傳遞</p>
           </div>
 
           <form id="loginForm" class="login-card" novalidate>
-            <label class="field-group" for="loginAccountInput">
-              <span class="field-label">家庭手機號碼</span>
-              <input
-                id="loginAccountInput"
-                type="text"
-                class="field-input"
-                value="+852 9123 4567"
-                autocomplete="username"
-              />
-            </label>
-
-            <label class="field-group" for="loginPasswordInput">
-              <span class="field-label">登入密碼</span>
-              <input
-                id="loginPasswordInput"
-                type="password"
-                class="field-input"
-                value="88888888"
-                autocomplete="current-password"
-              />
-            </label>
+            <div class="login-grouped-fields">
+              <label class="grouped-field" for="loginAccountInput">
+                <span class="field-label">家庭手機號碼</span>
+                <input
+                  id="loginAccountInput"
+                  type="text"
+                  class="field-input"
+                  value="+852 9123 4567"
+                  autocomplete="username"
+                />
+              </label>
+              <div class="grouped-divider" aria-hidden="true"></div>
+              <label class="grouped-field" for="loginPasswordInput">
+                <span class="field-label">登入密碼</span>
+                <input
+                  id="loginPasswordInput"
+                  type="password"
+                  class="field-input"
+                  value="88888888"
+                  autocomplete="current-password"
+                />
+              </label>
+            </div>
 
             <div id="termsBox" class="terms-row">
               <label class="terms-label" for="termsCheckbox">
@@ -130,9 +138,16 @@
 
         <div class="role-heading">
           <div class="brand-mark brand-mark-sm" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none">
-              <rect width="48" height="48" rx="15" fill="#C8613A"></rect>
-              <path d="M24 34.5S13.5 27.8 13.5 20.5a6.2 6.2 0 0 1 10.5-4.4 6.2 6.2 0 0 1 10.5 4.4C34.5 27.8 24 34.5 24 34.5z" fill="#FCF9F2"></path>
+            <svg viewBox="0 0 68 68" fill="none">
+              <defs>
+                <linearGradient id="echoGradSm" x1="12" y1="12" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#007AFF" />
+                  <stop offset="100%" stop-color="#06B6D4" />
+                </linearGradient>
+              </defs>
+              <rect width="68" height="68" rx="18" fill="#FFFFFF" />
+              <path d="M34 49.5S18 39.2 18 28.4a9.2 9.2 0 0 1 16-6.2 9.2 9.2 0 0 1 16 6.2C50 39.2 34 49.5 34 49.5z" fill="url(#echoGradSm)" />
+              <path d="M23.5 31.8h4.2l2.6-5.2 3.8 9.2 2.9-5.8 2 1.8h5.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           <h2 class="editorial-title">歡迎回來</h2>
@@ -142,7 +157,7 @@
         <div class="role-list">
           <button type="button" class="role-card role-elderly" data-select-role="elderly">
             <div class="role-icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
                 <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
                 <line x1="12" y1="19" x2="12" y2="23"></line>
@@ -154,11 +169,12 @@
               <span class="role-desc">點一下講粵語、手寫，大字語音播報</span>
             </div>
             <span class="role-unread hidden" id="roleBadge-elderly">0</span>
+            <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
 
           <button type="button" class="role-card role-helper" data-select-role="helper">
             <div class="role-icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M8.5 12.5l2.5 2.5 4.8-5"></path>
               </svg>
@@ -168,11 +184,12 @@
               <span class="role-desc">English · Tagalog · Bahasa Indonesia</span>
             </div>
             <span class="role-unread hidden" id="roleBadge-helper">0</span>
+            <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
 
           <button type="button" class="role-card role-family" data-select-role="family">
             <div class="role-icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                 <circle cx="9" cy="7" r="4"></circle>
                 <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -181,9 +198,10 @@
             </div>
             <div class="role-copy">
               <span class="role-name">我是家人</span>
-              <span class="role-desc">今日照護進度環、歷史紀錄與家庭空間</span>
+              <span class="role-desc">今日照護摘要、歷史紀錄與家庭空間</span>
             </div>
             <span class="role-unread hidden" id="roleBadge-family">0</span>
+            <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
       </main>
@@ -289,7 +307,7 @@
 
               <!-- Step 1B: Xuan Paper Handwriting Pad (with Undo Stroke) -->
               <div id="elderlyHandwriteBox" class="elderly-stage hidden">
-                <div class="elderly-prompt">用手指喺宣紙格寫字</div>
+                <div class="elderly-prompt">用手指喺格仔寫字</div>
                 <div class="xuan-card">
                   <div class="xuan-canvas-wrap" id="mainCanvasWrap">
                     <div class="xuan-watermark" id="mainCanvasWatermark">喺呢度寫字</div>
@@ -502,39 +520,52 @@
             <div id="helperGroupsContainer" class="task-groups"></div>
           </div>
 
-          <!-- 1C. FAMILY VIEW (100% Traditional Chinese + Apple Health Progress Ring) -->
+          <!-- 1C. FAMILY VIEW (100% Traditional Chinese + Apple Health Summary Card) -->
           <div id="view-family" class="family-view hidden">
             <div class="family-hero-card">
-              <div class="family-ring-wrap">
-                <svg class="progress-ring-svg" viewBox="0 0 112 112" aria-hidden="true">
-                  <circle class="progress-ring-bg" cx="56" cy="56" r="46"></circle>
-                  <circle class="progress-ring-fg" id="famProgressRing" cx="56" cy="56" r="46"></circle>
-                </svg>
-                <div class="progress-ring-center">
-                  <span class="ring-big-num" id="famRingNum">2/5</span>
-                  <span class="ring-sub-lbl">已完成</span>
+              <div class="family-card-head">
+                <span class="family-card-kicker">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 12h-4l-3 7-4-14-3 7H2"></path>
+                  </svg>
+                  <span>今日照護摘要</span>
+                </span>
+                <span class="family-live-pill">即時同步</span>
+              </div>
+
+              <div class="family-hero-body">
+                <div class="family-ring-wrap">
+                  <svg class="progress-ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                    <circle class="progress-ring-bg" cx="56" cy="56" r="46"></circle>
+                    <circle class="progress-ring-fg" id="famProgressRing" cx="56" cy="56" r="46"></circle>
+                  </svg>
+                  <div class="progress-ring-center">
+                    <span class="ring-big-num" id="famRingNum">2/5</span>
+                    <span class="ring-sub-lbl">已完成</span>
+                  </div>
+                </div>
+
+                <div class="family-hero-stats">
+                  <div class="hero-stat-row">
+                    <span class="stat-dot sage"></span>
+                    <span class="stat-name">已完成</span>
+                    <strong class="stat-val" id="famCountDone">2</strong>
+                  </div>
+                  <div class="hero-stat-row">
+                    <span class="stat-dot slate"></span>
+                    <span class="stat-name">進行中</span>
+                    <strong class="stat-val" id="famCountProceeding">2</strong>
+                  </div>
+                  <div class="hero-stat-row">
+                    <span class="stat-dot amber"></span>
+                    <span class="stat-name">待澄清</span>
+                    <strong class="stat-val" id="famCountUnclear">1</strong>
+                  </div>
                 </div>
               </div>
 
-              <div class="family-hero-stats">
-                <div class="hero-stat-row">
-                  <span class="stat-dot sage"></span>
-                  <span class="stat-name">已完成</span>
-                  <strong class="stat-val" id="famCountDone">2</strong>
-                </div>
-                <div class="hero-stat-row">
-                  <span class="stat-dot slate"></span>
-                  <span class="stat-name">進行中</span>
-                  <strong class="stat-val" id="famCountProceeding">2</strong>
-                </div>
-                <div class="hero-stat-row">
-                  <span class="stat-dot amber"></span>
-                  <span class="stat-name">待澄清</span>
-                  <strong class="stat-val" id="famCountUnclear">1</strong>
-                </div>
-              </div>
+              <p id="familySummaryLine" class="family-summary-caption"></p>
             </div>
-            <p id="familySummaryLine" class="family-summary-caption"></p>
 
             <div class="list-section-head">
               <h2 class="section-label">今日指令進度</h2>

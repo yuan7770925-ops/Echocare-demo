@@ -1,59 +1,70 @@
 /* ==========================================================================
-   EchoCare V4 — "Warm Editorial Care" Design System
-   Inspired by Apple Health / Things 3 / Wise / Headspace warmth.
-   Restrained terracotta + warm paper canvas + subtle shadows (no heavy borders).
+   EchoCare V5 — Apple Health Cool Clinical Elegance
+   Zero brown / beige / terracotta. Pure white squircle cards on cool #F2F4F8,
+   Apple Cobalt Blue (#007AFF), Emerald (#16A34A), Crisp Amber (#D97706),
+   and Heart Crimson (#E11D48) for active recording only.
    Elderly views preserve >= 24px body copy & >= 64px primary controls.
    ========================================================================== */
 
 :root {
-  /* Warm Paper & Stone Neutrals */
-  --stage-bg: #EAE5DC;
-  --canvas: #F6F4EF;
+  /* Cool iOS / Apple Health Neutrals */
+  --stage-bg: #E5EBF2;
+  --stage-top: #F1F5F9;
+  --canvas: #F2F4F8;
   --surface: #FFFFFF;
-  --surface-soft: #F1EDE5;
-  --surface-muted: #EBE5DB;
-  --hairline: rgba(35, 29, 26, 0.07);
-  --hairline-strong: rgba(35, 29, 26, 0.14);
+  --surface-soft: #E9EEF5;
+  --surface-muted: rgba(118, 118, 128, 0.12);
+  --hairline: rgba(15, 23, 42, 0.07);
+  --hairline-strong: rgba(15, 23, 42, 0.13);
 
-  /* Ink */
-  --ink: #231D1A;
-  --ink-2: #625852;
-  --ink-3: #8C827B;
+  /* Ink (High-contrast cool slate) */
+  --ink: #0F172A;
+  --ink-2: #526075;
+  --ink-3: #8592A6;
 
-  /* Primary Accent: Warm Terracotta */
-  --accent: #C8613A;
-  --accent-dark: #A94D2B;
-  --accent-tint: #FBF0EB;
+  /* Primary Accent: Apple Cobalt Blue */
+  --accent: #007AFF;
+  --accent-dark: #005EC4;
+  --accent-cyan: #06B6D4;
+  --accent-tint: #EAF3FF;
+  --accent-soft: rgba(0, 122, 255, 0.14);
 
-  /* Restrained Semantic Palette */
-  --sage: #267352;
-  --sage-dark: #1C593F;
-  --sage-bg: #EAF5EF;
-  --sage-ink: #174E36;
+  /* Apple Health Semantic Palette */
+  --emerald: #16A34A;
+  --emerald-dark: #15803D;
+  --emerald-bg: #ECFDF3;
+  --emerald-ink: #14532D;
 
-  --amber: #B56812;
-  --amber-bg: #FDF4E3;
-  --amber-border: #E4B568;
-  --amber-ink: #6E3B07;
+  --amber: #D97706;
+  --amber-bg: #FFFBEB;
+  --amber-border: rgba(217, 119, 6, 0.36);
+  --amber-ink: #78350F;
 
-  --slate: #3A6FB0;
-  --slate-bg: #EDF3FA;
-  --slate-border: #A6C3E4;
-  --slate-ink: #234B82;
+  --crimson: #E11D48;
+  --crimson-dark: #BE123C;
+  --crimson-bg: #FFF1F2;
+  --crimson-ring: rgba(225, 29, 72, 0.25);
 
-  --crimson: #C93B2B;
-  --crimson-dark: #A62C1E;
-  --crimson-bg: #FDEEEA;
-  --crimson-ring: rgba(201, 59, 43, 0.28);
+  /* Category Accents (Apple Health Browse) */
+  --teal: #0D9488;
+  --teal-bg: #CCFBF1;
+  --indigo: #4F46E5;
+  --indigo-bg: #EEF2FF;
+  --rose: #E11D48;
+  --rose-bg: #FFE4E6;
+  --sky: #0284C7;
+  --sky-bg: #E0F2FE;
 
-  /* Soft Elevation */
-  --shadow-card: 0 2px 12px rgba(35, 29, 26, 0.045), 0 0 0 1px rgba(35, 29, 26, 0.045);
-  --shadow-lift: 0 10px 28px rgba(35, 29, 26, 0.11);
-  --shadow-phone: 0 28px 64px rgba(35, 29, 26, 0.14), 0 0 0 1px rgba(35, 29, 26, 0.07);
+  /* Feather-light Cool Shadows */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+  --shadow-icon: 0 8px 22px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  --shadow-lift: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-phone: 0 28px 68px rgba(15, 23, 42, 0.13), 0 0 0 1px rgba(15, 23, 42, 0.06);
+
   --r-sm: 10px;
   --r-md: 16px;
   --r-lg: 20px;
-  --r-xl: 26px;
+  --r-xl: 24px;
 }
 
 * {
@@ -66,10 +77,10 @@
 html,
 body {
   min-height: 100%;
-  background-color: var(--stage-bg);
+  background: radial-gradient(circle at 50% 0%, var(--stage-top) 0%, var(--stage-bg) 100%);
   color: var(--ink);
-  font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
-  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -84,43 +95,44 @@ textarea {
 }
 
 /* ==========================================================================
-   DESKTOP STAGE & OUTER DEMO CONTROL BAR (Outside the consumer App UI)
+   DESKTOP STAGE & FROSTED OUTER DEMO BAR
    ========================================================================== */
 .stage {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 16px 14px 32px;
-  gap: 12px;
+  padding: 14px 14px 18px;
+  gap: 10px;
 }
 
 .demo-bar {
   width: 100%;
   max-width: 430px;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(35, 29, 26, 0.08);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 999px;
   padding: 6px 10px 6px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  box-shadow: 0 4px 18px rgba(35, 29, 26, 0.06);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
 }
 
 .demo-bar-label {
   font-size: 11.5px;
   font-weight: 700;
   color: var(--ink-3);
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   white-space: nowrap;
 }
 
 .demo-pills {
   display: flex;
-  background: rgba(35, 29, 26, 0.06);
+  background: rgba(15, 23, 42, 0.055);
   border-radius: 999px;
   padding: 2px;
   gap: 2px;
@@ -165,7 +177,7 @@ textarea {
   background: transparent;
   color: var(--ink-2);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 5px 7px;
   border-radius: 999px;
   cursor: pointer;
@@ -173,27 +185,27 @@ textarea {
 }
 
 .demo-util-btn:hover {
-  background: rgba(35, 29, 26, 0.07);
+  background: rgba(15, 23, 42, 0.06);
   color: var(--ink);
 }
 
 /* ==========================================================================
-   PHONE FRAME (Rounded shell on desktop, edge-to-edge on mobile)
+   PHONE FRAME (Fixed height internal scroll — native iOS feel)
    ========================================================================== */
 .phone-frame {
   width: 100%;
   max-width: 430px;
-  height: calc(100vh - 96px);
-  max-height: 844px;
+  height: calc(100vh - 106px);
+  max-height: 800px;
   min-height: 600px;
   background-color: var(--canvas);
-  border-radius: 30px;
+  border-radius: 34px;
   box-shadow: var(--shadow-phone);
   display: flex;
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  transform: translateZ(0); /* Creates containing block for fixed/absolute overlays */
+  transform: translateZ(0);
 }
 
 @media (max-width: 480px) {
@@ -208,20 +220,21 @@ textarea {
     height: calc(100dvh - 58px);
     max-height: none;
     min-height: 0;
-    border-radius: 24px 24px 0 0;
-    box-shadow: 0 -2px 24px rgba(35, 29, 26, 0.08);
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 -2px 24px rgba(15, 23, 42, 0.07);
   }
 }
 
-/* Floating Push Banner inside Phone Frame */
+/* Floating Push Notification Banner inside Phone Frame */
 .push-toast {
   position: absolute;
   top: 14px;
   left: 14px;
   right: 14px;
-  background-color: var(--ink);
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(18px);
   color: #FFFFFF;
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 12px 14px;
   display: flex;
   align-items: flex-start;
@@ -232,15 +245,15 @@ textarea {
 }
 
 .phone-frame.in-workspace .push-toast {
-  top: 68px;
+  top: 70px;
 }
 
 .push-toast.toast-amber {
-  background-color: var(--amber-ink);
+  background: #92400E;
 }
 
 .push-toast.toast-sage {
-  background-color: var(--sage-dark);
+  background: #14532D;
 }
 
 @keyframes toastSlide {
@@ -271,7 +284,7 @@ textarea {
 
 .push-toast-title {
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 1px;
 }
 
@@ -301,8 +314,9 @@ textarea {
   border-radius: 14px;
   background-color: var(--accent);
   color: #FFFFFF;
-  font-size: 15.5px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
@@ -319,21 +333,21 @@ textarea {
   border-radius: 14px;
   background-color: var(--surface-soft);
   color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .btn-secondary:active {
-  background-color: var(--surface-muted);
+  background-color: #DCE3EC;
 }
 
 .ghost-link-btn {
   border: none;
   background: transparent;
   color: var(--accent);
-  font-size: 13.5px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   padding: 6px 10px;
   border-radius: 8px;
   cursor: pointer;
@@ -345,27 +359,30 @@ textarea {
 }
 
 .editorial-title {
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: -0.5px;
-  line-height: 1.2;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.15;
+  color: var(--ink);
 }
 
 .editorial-subtitle {
   font-size: 15px;
   color: var(--ink-2);
-  margin-top: 4px;
+  margin-top: 5px;
+  font-weight: 500;
 }
 
 .section-title {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: -0.3px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
   margin-bottom: 12px;
+  color: var(--ink);
 }
 
 /* ==========================================================================
-   SCREEN 0: LOGIN & TERMS
+   SCREEN 0: LOGIN & TERMS (Apple Grouped Form Aesthetic)
    ========================================================================== */
 .screen {
   flex: 1;
@@ -378,7 +395,7 @@ textarea {
 
 .login-screen {
   justify-content: center;
-  padding: 36px 22px 40px;
+  padding: 36px 20px 38px;
 }
 
 .login-inner {
@@ -392,17 +409,22 @@ textarea {
 }
 
 .brand-mark {
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 14px;
-  box-shadow: 0 10px 24px rgba(200, 97, 58, 0.24);
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
   border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .brand-mark-sm {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
   margin-bottom: 12px;
 }
 
@@ -414,10 +436,11 @@ textarea {
 
 .brand-wordmark {
   font-size: 32px;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.8px;
-  line-height: 1.1;
-  margin-bottom: 8px;
+  line-height: 1.12;
+  margin-bottom: 6px;
+  color: var(--ink);
 }
 
 .brand-tagline {
@@ -427,13 +450,30 @@ textarea {
 }
 
 .login-card {
-  background-color: var(--surface);
-  border-radius: var(--r-xl);
-  padding: 24px 20px;
-  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+}
+
+/* Authentic iOS Grouped White Form Block */
+.login-grouped-fields {
+  background-color: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.grouped-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px;
+}
+
+.grouped-divider {
+  height: 1px;
+  background-color: var(--hairline);
+  margin-left: 16px;
 }
 
 .field-group {
@@ -443,36 +483,35 @@ textarea {
 }
 
 .field-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.1px;
 }
 
 .field-input {
   width: 100%;
-  height: 48px;
-  padding: 0 14px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 12px;
-  background-color: var(--canvas);
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
   color: var(--ink);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 600;
   outline: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.field-input:focus {
-  border-color: var(--accent);
-  background-color: #FFFFFF;
+.field-input::placeholder {
+  color: var(--ink-3);
 }
 
-/* Custom checkbox in Terms row */
+/* Custom iOS Terms Check Row */
 .terms-row {
-  border-radius: 12px;
-  padding: 10px 12px;
-  background-color: var(--surface-soft);
-  transition: background-color 0.15s ease;
+  border-radius: 14px;
+  padding: 11px 14px;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .terms-row.terms-invalid {
@@ -497,7 +536,7 @@ textarea {
   width: 22px;
   height: 22px;
   border-radius: 7px;
-  border: 1.5px solid rgba(35, 29, 26, 0.25);
+  border: 1.5px solid #CBD5E1;
   background: #FFFFFF;
   color: #FFFFFF;
   display: flex;
@@ -509,8 +548,8 @@ textarea {
 }
 
 .terms-custom-check svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   opacity: 0;
 }
 
@@ -525,7 +564,7 @@ textarea {
 
 .terms-copy {
   font-size: 13px;
-  color: var(--ink);
+  color: var(--ink-2);
   line-height: 1.45;
 }
 
@@ -534,7 +573,7 @@ textarea {
   background: transparent;
   color: var(--accent);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
   padding: 0;
@@ -543,7 +582,7 @@ textarea {
 .terms-error {
   margin-top: 6px;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--amber-ink);
 }
 
@@ -551,10 +590,11 @@ textarea {
   text-align: center;
   font-size: 11.5px;
   color: var(--ink-3);
+  margin-top: 2px;
 }
 
 /* ==========================================================================
-   SCREEN 1: ROLE SELECTION
+   SCREEN 1: ROLE SELECTION (Apple Health Category Cards)
    ========================================================================== */
 .role-screen {
   padding: 20px 20px 36px;
@@ -569,7 +609,7 @@ textarea {
 
 .account-pill {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-2);
   background-color: var(--surface);
   box-shadow: var(--shadow-card);
@@ -585,27 +625,29 @@ textarea {
 
 .role-heading {
   text-align: center;
-  margin: auto 0 28px;
+  margin: auto 0 26px;
 }
 
 .role-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   margin-bottom: auto;
 }
 
 .role-card {
   width: 100%;
-  min-height: 92px;
+  min-height: 86px;
   border: none;
   border-radius: var(--r-lg);
-  padding: 18px;
+  padding: 16px 16px;
   display: flex;
   align-items: center;
   gap: 14px;
   text-align: left;
   cursor: pointer;
+  background-color: var(--surface);
+  color: var(--ink);
   box-shadow: var(--shadow-card);
   transition: transform 0.14s ease, box-shadow 0.16s ease;
 }
@@ -615,21 +657,14 @@ textarea {
 }
 
 .role-elderly {
-  background-color: var(--accent);
-  color: #FFFFFF;
-  box-shadow: 0 10px 24px rgba(200, 97, 58, 0.25);
-}
-
-.role-helper,
-.role-family {
-  background-color: var(--surface);
-  color: var(--ink);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F9FF 100%);
+  box-shadow: var(--shadow-card), inset 0 0 0 1.5px rgba(0, 122, 255, 0.2);
 }
 
 .role-icon-wrap {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -637,18 +672,19 @@ textarea {
 }
 
 .role-elderly .role-icon-wrap {
-  background: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #1E8BFF 0%, #0066E6 100%);
   color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(0, 122, 255, 0.28);
 }
 
 .role-helper .role-icon-wrap {
-  background-color: var(--sage-bg);
-  color: var(--sage);
+  background-color: var(--emerald-bg);
+  color: var(--emerald);
 }
 
 .role-family .role-icon-wrap {
-  background-color: var(--slate-bg);
-  color: var(--slate);
+  background-color: var(--indigo-bg);
+  color: var(--indigo);
 }
 
 .role-icon-wrap svg {
@@ -660,33 +696,42 @@ textarea {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .role-name {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 800;
-  line-height: 1.2;
+  letter-spacing: -0.3px;
+  line-height: 1.22;
+  color: var(--ink);
 }
 
 .role-desc {
   font-size: 13px;
-  opacity: 0.82;
+  color: var(--ink-2);
   font-weight: 500;
 }
 
 .role-unread {
-  min-width: 24px;
-  height: 24px;
-  padding: 0 7px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
   border-radius: 999px;
   background-color: var(--crimson);
   color: #FFFFFF;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11.5px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.row-chevron {
+  width: 18px;
+  height: 18px;
+  color: #B4C0D0;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -702,11 +747,9 @@ textarea {
 }
 
 .app-header {
-  padding: 16px 20px 8px;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: linear-gradient(to bottom, var(--canvas) 82%, rgba(246, 244, 239, 0));
+  padding: 16px 20px 10px;
+  flex-shrink: 0;
+  background-color: var(--canvas);
 }
 
 .header-inner {
@@ -723,21 +766,23 @@ textarea {
 
 .greeting-date {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-3);
+  letter-spacing: 0.1px;
 }
 
 .greeting-title {
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: -0.4px;
-  line-height: 1.2;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.15;
+  color: var(--ink);
 }
 
 .bell-btn {
   position: relative;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: none;
   background-color: var(--surface);
@@ -751,8 +796,8 @@ textarea {
 }
 
 .bell-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
 }
 
 .bell-badge {
@@ -766,7 +811,7 @@ textarea {
   background-color: var(--crimson);
   color: #FFFFFF;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   border: 2px solid var(--canvas);
   display: flex;
   align-items: center;
@@ -776,8 +821,9 @@ textarea {
 /* Elderly Header */
 .elderly-greeting {
   font-size: 26px;
-  font-weight: 900;
-  letter-spacing: -0.3px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--ink);
 }
 
 .elderly-header-pills {
@@ -786,7 +832,7 @@ textarea {
 }
 
 .elderly-top-pill {
-  min-height: 46px;
+  min-height: 44px;
   padding: 0 13px;
   border-radius: 999px;
   border: none;
@@ -794,7 +840,7 @@ textarea {
   color: var(--ink-2);
   box-shadow: var(--shadow-card);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -807,13 +853,13 @@ textarea {
 }
 
 .elderly-top-pill.active {
-  background-color: var(--slate-bg);
-  color: var(--slate-ink);
+  background-color: var(--accent-tint);
+  color: var(--accent-dark);
 }
 
 .elderly-top-pill.guide-pill {
-  background-color: var(--accent-tint);
-  color: var(--accent-dark);
+  background-color: var(--surface);
+  color: var(--ink);
 }
 
 .tab-panel {
@@ -823,22 +869,23 @@ textarea {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   flex-direction: column;
-  padding: 8px 20px 24px;
+  padding: 6px 20px 24px;
 }
 
 .tab-panel.active {
   display: flex;
 }
 
-/* Standard 3-Tab Bottom Navigation */
+/* Frosted iOS 3-Tab Bottom Navigation */
 .bottom-nav {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   height: 70px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border-top: 1px solid var(--hairline);
   display: flex;
   z-index: 30;
@@ -854,8 +901,8 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 600;
   cursor: pointer;
   transition: color 0.15s ease;
 }
@@ -876,9 +923,10 @@ textarea {
   left: 0;
   right: 0;
   height: 76px;
-  padding: 6px 14px 8px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
+  padding: 7px 14px 9px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border-top: 1px solid var(--hairline);
   display: flex;
   gap: 10px;
@@ -890,20 +938,20 @@ textarea {
   border: none;
   border-radius: 16px;
   background-color: var(--surface-soft);
-  color: var(--ink-2);
+  color: #334155;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 800;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .elderly-nav-btn svg {
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
 }
 
 .elderly-nav-btn.active {
@@ -912,7 +960,7 @@ textarea {
 }
 
 /* ==========================================================================
-   1A. ELDERLY VIEW (High-Contrast Accessible Warmth)
+   1A. ELDERLY VIEW (Cool Clinical High-Contrast Accessibility)
    ========================================================================== */
 .elderly-view {
   flex: 1;
@@ -922,8 +970,8 @@ textarea {
 }
 
 .speaking-banner {
-  background-color: var(--slate-bg);
-  color: var(--slate-ink);
+  background-color: var(--accent-tint);
+  color: var(--accent-dark);
   border-radius: 16px;
   padding: 10px 16px;
   display: flex;
@@ -931,7 +979,7 @@ textarea {
   justify-content: center;
   gap: 10px;
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .eq-bars {
@@ -944,7 +992,7 @@ textarea {
 .eq-bars span {
   width: 4px;
   border-radius: 3px;
-  background-color: var(--slate);
+  background-color: var(--accent);
   animation: eqAnim 0.85s infinite ease-in-out;
 }
 .eq-bars span:nth-child(1) { height: 9px; }
@@ -978,16 +1026,18 @@ textarea {
   gap: 14px;
 }
 
+/* Oversized iOS Segmented Control */
 .elderly-seg {
+  width: 100%;
   display: flex;
-  background-color: var(--surface-muted);
+  background-color: #E2E8F0;
   border-radius: 18px;
-  padding: 5px;
-  gap: 5px;
+  padding: 4px;
+  gap: 4px;
 }
 
 .amber-seg {
-  background-color: rgba(255, 255, 255, 0.72);
+  background-color: #F1F5F9;
 }
 
 .elderly-seg-btn {
@@ -998,13 +1048,13 @@ textarea {
   background: transparent;
   color: var(--ink-2);
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .elderly-seg-btn svg {
@@ -1015,7 +1065,7 @@ textarea {
 .elderly-seg-btn.active {
   background-color: var(--surface);
   color: var(--accent-dark);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
 .elderly-stage {
@@ -1030,15 +1080,16 @@ textarea {
 
 .elderly-prompt {
   font-size: 27px;
-  font-weight: 900;
+  font-weight: 800;
   text-align: center;
   color: var(--ink);
   line-height: 1.3;
+  letter-spacing: -0.3px;
 }
 
 .elderly-timer {
-  font-size: 26px;
-  font-weight: 900;
+  font-size: 25px;
+  font-weight: 800;
   color: var(--crimson);
   background-color: var(--crimson-bg);
   padding: 3px 18px;
@@ -1048,8 +1099,8 @@ textarea {
 
 .record-ring {
   position: relative;
-  width: 236px;
-  height: 236px;
+  width: 238px;
+  height: 238px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1077,7 +1128,7 @@ textarea {
 }
 
 @keyframes softRipple {
-  0% { transform: scale(0.98); opacity: 0.65; }
+  0% { transform: scale(0.98); opacity: 0.62; }
   100% { transform: scale(1.26); opacity: 0; }
 }
 
@@ -1086,10 +1137,10 @@ textarea {
   height: 220px;
   border-radius: 50%;
   border: none;
-  background-color: var(--accent);
+  background: linear-gradient(180deg, #1E8BFF 0%, #0066E6 100%);
   color: #FFFFFF;
   font-size: 28px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.22;
   display: flex;
   flex-direction: column;
@@ -1098,8 +1149,8 @@ textarea {
   gap: 8px;
   cursor: pointer;
   z-index: 2;
-  box-shadow: 0 14px 32px rgba(200, 97, 58, 0.34);
-  transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  box-shadow: 0 16px 34px rgba(0, 122, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.12s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
 .record-circle-btn:active {
@@ -1114,8 +1165,8 @@ textarea {
 }
 
 .record-ring.recording .record-circle-btn {
-  background-color: var(--crimson);
-  box-shadow: 0 14px 34px var(--crimson-ring);
+  background: linear-gradient(180deg, #F43F5E 0%, #D91A42 100%);
+  box-shadow: 0 16px 34px var(--crimson-ring), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .record-btn-icon svg {
@@ -1156,16 +1207,16 @@ textarea {
 
 .elderly-hint {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-2);
   text-align: center;
 }
 
 .elderly-hint-sm {
-  font-size: 22px;
+  font-size: 21px;
 }
 
-/* Xuan Paper Handwriting Pad */
+/* Crisp Pure White Handwriting Pad */
 .xuan-card {
   width: 100%;
   background-color: var(--surface);
@@ -1179,11 +1230,11 @@ textarea {
   width: 100%;
   height: 236px;
   border-radius: 14px;
-  background-color: #FCF9F2;
+  background-color: #FFFFFF;
   background-image:
-    linear-gradient(to right, transparent calc(50% - 0.75px), rgba(140, 130, 123, 0.24) calc(50% - 0.75px), rgba(140, 130, 123, 0.24) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
-    linear-gradient(to bottom, transparent calc(50% - 0.75px), rgba(140, 130, 123, 0.24) calc(50% - 0.75px), rgba(140, 130, 123, 0.24) calc(50% + 0.75px), transparent calc(50% + 0.75px));
-  box-shadow: inset 0 0 0 1px rgba(140, 130, 123, 0.22);
+    linear-gradient(to right, transparent calc(50% - 0.75px), rgba(100, 116, 139, 0.2) calc(50% - 0.75px), rgba(100, 116, 139, 0.2) calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.75px), rgba(100, 116, 139, 0.2) calc(50% - 0.75px), rgba(100, 116, 139, 0.2) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+  box-shadow: inset 0 0 0 1.5px #E2E8F0;
   overflow: hidden;
   touch-action: none;
 }
@@ -1200,7 +1251,7 @@ textarea {
   justify-content: center;
   font-size: 26px;
   font-weight: 700;
-  color: rgba(140, 130, 123, 0.36);
+  color: rgba(100, 116, 139, 0.34);
   pointer-events: none;
 }
 
@@ -1216,7 +1267,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 4px 2px;
+  padding: 9px 4px 2px;
   font-size: 20px;
   font-weight: 700;
   color: var(--ink-2);
@@ -1230,11 +1281,11 @@ textarea {
 .elderly-hw-actions {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 0.78fr 1.1fr;
+  grid-template-columns: 1fr 0.78fr 1.12fr;
   gap: 8px;
 }
 
-/* Elderly Surface Cards & Action Buttons */
+/* Elderly Cards & Action Buttons */
 .e-surface {
   width: 100%;
   background-color: var(--surface);
@@ -1256,7 +1307,7 @@ textarea {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  border: 5px solid var(--surface-muted);
+  border: 5px solid #E2E8F0;
   border-top-color: var(--accent);
   margin: 0 auto 18px;
   animation: spinAnim 0.85s linear infinite;
@@ -1268,7 +1319,7 @@ textarea {
 
 .e-processing-title {
   font-size: 26px;
-  font-weight: 900;
+  font-weight: 800;
   color: var(--ink);
   margin-bottom: 4px;
 }
@@ -1280,7 +1331,7 @@ textarea {
 
 .e-card-kicker {
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink-2);
   margin-bottom: 10px;
 }
@@ -1299,10 +1350,10 @@ textarea {
   min-height: 64px;
   border: none;
   border-radius: 16px;
-  background-color: var(--slate-bg);
-  color: var(--slate-ink);
+  background-color: var(--accent-tint);
+  color: var(--accent-dark);
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1316,9 +1367,8 @@ textarea {
 }
 
 .amber-replay {
-  background-color: #FFFFFF;
-  color: var(--amber-ink);
-  box-shadow: var(--shadow-card);
+  background-color: var(--accent-tint);
+  color: var(--accent-dark);
 }
 
 .e-btn-row {
@@ -1333,7 +1383,7 @@ textarea {
   border: none;
   border-radius: 16px;
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 800;
   cursor: pointer;
   padding: 6px 8px;
   transition: transform 0.1s ease;
@@ -1344,9 +1394,8 @@ textarea {
 }
 
 .e-btn-soft {
-  background-color: var(--surface);
+  background-color: var(--surface-soft);
   color: var(--ink);
-  box-shadow: var(--shadow-card);
 }
 
 .e-btn-brand {
@@ -1355,7 +1404,7 @@ textarea {
 }
 
 .e-btn-green {
-  background-color: var(--sage);
+  background-color: var(--emerald);
   color: #FFFFFF;
 }
 
@@ -1396,14 +1445,14 @@ textarea {
 }
 
 .sent-ring-track {
-  fill: var(--sage-bg);
-  stroke: #CBE5D6;
+  fill: var(--emerald-bg);
+  stroke: #BBF7D0;
   stroke-width: 7;
 }
 
 .sent-ring-progress {
   fill: none;
-  stroke: var(--sage);
+  stroke: var(--emerald);
   stroke-width: 7;
   stroke-linecap: round;
   stroke-dasharray: 264;
@@ -1416,7 +1465,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--sage);
+  color: var(--emerald);
 }
 
 .sent-ring-center svg {
@@ -1431,14 +1480,14 @@ textarea {
 
 .e-sent-title {
   font-size: 27px;
-  font-weight: 900;
-  color: var(--sage-ink);
+  font-weight: 800;
+  color: var(--emerald-ink);
 }
 
 .e-sent-quote {
   width: 100%;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   background-color: var(--canvas);
   padding: 10px 12px;
@@ -1449,21 +1498,46 @@ textarea {
 
 .e-countdown-label {
   font-size: 22px;
-  font-weight: 800;
-  color: var(--sage-ink);
+  font-weight: 700;
+  color: var(--emerald-ink);
 }
 
-/* Direct Question Queue Popup Card */
+/* Direct Question Queue Popup Card — Pure White Clinical Card w/ Crisp Amber Accent */
 .elderly-q-card {
   width: 100%;
-  background-color: var(--amber-bg);
+  background-color: var(--surface);
   border-radius: var(--r-xl);
-  padding: 16px 14px 12px;
-  box-shadow: var(--shadow-card), inset 0 0 0 2px var(--amber-border);
+  padding: 12px 14px 10px;
+  box-shadow: var(--shadow-card), inset 0 0 0 2px #F59E0B;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.elderly-q-card .elderly-stage {
+  gap: 6px;
+}
+
+.elderly-q-card .e-replay-btn {
+  min-height: 54px;
+  font-size: 21px;
+}
+
+.elderly-q-card .elderly-seg-btn {
+  min-height: 56px;
+  font-size: 20px;
+}
+
+.elderly-q-card .record-ring-sm {
+  width: 146px;
+  height: 146px;
+}
+
+.elderly-q-card .record-circle-sm {
+  width: 138px;
+  height: 138px;
+  font-size: 22px;
 }
 
 .e-q-top {
@@ -1478,53 +1552,54 @@ textarea {
 .e-q-badge {
   background-color: var(--amber);
   color: #FFFFFF;
-  font-size: 18px;
-  font-weight: 800;
-  padding: 4px 12px;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 3px 11px;
   border-radius: 999px;
 }
 
 .e-q-queue {
-  background-color: #FFFFFF;
+  background-color: var(--amber-bg);
   color: var(--amber-ink);
-  font-size: 16px;
-  font-weight: 800;
-  padding: 4px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 3px 10px;
   border-radius: 999px;
 }
 
 .e-q-question {
-  font-size: 24px;
-  font-weight: 900;
+  width: 100%;
+  background-color: var(--amber-bg);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 22px;
+  font-weight: 800;
   color: var(--ink);
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.32;
   word-break: break-word;
 }
 
 .e-q-demo-note {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--amber-ink);
-  background: rgba(255, 255, 255, 0.72);
-  padding: 4px 10px;
-  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
   text-align: center;
 }
 
 .e-defer-btn {
   border: none;
   background: transparent;
-  color: var(--amber-ink);
-  font-size: 19px;
-  font-weight: 700;
+  color: var(--ink-2);
+  font-size: 17px;
+  font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
-  padding: 6px 8px;
+  padding: 2px 8px 4px;
 }
 
 /* ==========================================================================
-   1B. HELPER VIEW (Things 3 Minimal Editorial Lists)
+   1B. HELPER VIEW (iOS Segmented Control + Apple Reminders Cleanliness)
    ========================================================================== */
 .helper-view {
   display: flex;
@@ -1542,8 +1617,8 @@ textarea {
   flex: 1;
   display: flex;
   background-color: var(--surface-muted);
-  border-radius: 12px;
-  padding: 3px;
+  border-radius: 10px;
+  padding: 2px;
   gap: 2px;
 }
 
@@ -1553,28 +1628,28 @@ textarea {
   background: transparent;
   color: var(--ink-2);
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 7px 4px;
-  border-radius: 9px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .lang-seg-btn.active {
   background-color: var(--surface);
   color: var(--ink);
-  box-shadow: 0 1px 4px rgba(35, 29, 26, 0.08);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
 }
 
 .guide-pill-btn {
   height: 36px;
   padding: 0 12px;
   border: none;
-  border-radius: 12px;
+  border-radius: 10px;
   background-color: var(--accent-tint);
   color: var(--accent-dark);
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1606,7 +1681,7 @@ textarea {
   align-items: center;
   gap: 5px;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-2);
 }
 
@@ -1618,8 +1693,8 @@ textarea {
 }
 
 .dot.amber { background-color: var(--amber); }
-.dot.slate { background-color: var(--slate); }
-.dot.sage { background-color: var(--sage); }
+.dot.slate { background-color: var(--accent); }
+.dot.sage { background-color: var(--emerald); }
 
 .task-groups {
   display: flex;
@@ -1635,9 +1710,9 @@ textarea {
 
 .group-title {
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink-3);
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
   padding: 0 4px;
   display: flex;
   align-items: center;
@@ -1667,15 +1742,15 @@ textarea {
 
 .t-card.is-amber {
   background-color: var(--amber-bg);
-  box-shadow: 0 3px 14px rgba(181, 104, 18, 0.1), inset 0 0 0 1px rgba(228, 181, 104, 0.6);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--amber-border);
 }
 
 .t-card.is-replied {
-  box-shadow: 0 2px 12px rgba(38, 115, 82, 0.08), inset 0 0 0 1px rgba(38, 115, 82, 0.25);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(22, 163, 74, 0.28);
 }
 
 .t-card.is-done {
-  opacity: 0.78;
+  opacity: 0.72;
 }
 
 .t-card.highlight-pulse {
@@ -1684,10 +1759,10 @@ textarea {
 
 @keyframes cardHighlight {
   0%, 100% { box-shadow: var(--shadow-card); }
-  30%, 60% { box-shadow: 0 0 0 3px rgba(200, 97, 58, 0.4), var(--shadow-lift); }
+  30%, 60% { box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.35), var(--shadow-lift); }
 }
 
-/* Custom Things-3 Circular Check Button */
+/* Circular Check Button (Apple Reminders feel) */
 .circle-check-btn {
   width: 34px;
   height: 34px;
@@ -1710,7 +1785,7 @@ textarea {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 2px solid rgba(35, 29, 26, 0.24);
+  border: 2px solid #CBD5E1;
   background: #FFFFFF;
   color: #FFFFFF;
   display: flex;
@@ -1727,8 +1802,8 @@ textarea {
 }
 
 .circle-check-btn.checked .circle-visual {
-  background-color: var(--sage);
-  border-color: var(--sage);
+  background-color: var(--emerald);
+  border-color: var(--emerald);
 }
 
 .circle-check-btn.checked .circle-visual svg {
@@ -1737,7 +1812,7 @@ textarea {
 
 .circle-check-btn.waiting .circle-visual {
   border-color: var(--amber);
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: #FFFFFF;
 }
 
 .task-body {
@@ -1767,30 +1842,30 @@ textarea {
 
 .t-time {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-3);
 }
 
 .t-status-pill {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
 }
 
 .t-status-pill.amber {
-  background-color: rgba(181, 104, 18, 0.14);
+  background-color: rgba(217, 119, 6, 0.14);
   color: var(--amber-ink);
 }
 
 .t-status-pill.sage {
-  background-color: var(--sage-bg);
-  color: var(--sage-ink);
+  background-color: var(--emerald-bg);
+  color: var(--emerald-ink);
 }
 
 .t-status-pill.slate {
-  background-color: var(--slate-bg);
-  color: var(--slate-ink);
+  background-color: var(--accent-tint);
+  color: var(--accent-dark);
 }
 
 .t-quote-note {
@@ -1798,19 +1873,24 @@ textarea {
   padding: 7px 10px;
   border-radius: 10px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   word-break: break-word;
 }
 
 .t-quote-note.amber {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.85);
   color: var(--amber-ink);
 }
 
 .t-quote-note.sage {
-  background-color: var(--sage-bg);
-  color: var(--sage-ink);
+  background-color: var(--emerald-bg);
+  color: var(--emerald-ink);
+}
+
+.t-quote-note.neutral {
+  background-color: #F1F5F9;
+  color: #475569;
 }
 
 .t-action-btn {
@@ -1818,7 +1898,7 @@ textarea {
   border-radius: 999px;
   padding: 7px 12px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
   white-space: nowrap;
@@ -1837,7 +1917,7 @@ textarea {
 }
 
 .t-action-btn.waiting {
-  background: rgba(181, 104, 18, 0.16);
+  background: rgba(217, 119, 6, 0.14);
   color: var(--amber-ink);
   cursor: default;
 }
@@ -1848,7 +1928,7 @@ textarea {
 }
 
 /* ==========================================================================
-   1C. FAMILY VIEW (Apple Health Progress Ring — 100% Traditional Chinese)
+   1C. FAMILY VIEW (Authentic Apple Health Summary Card)
    ========================================================================== */
 .family-view {
   display: flex;
@@ -1859,8 +1939,41 @@ textarea {
 .family-hero-card {
   background-color: var(--surface);
   border-radius: var(--r-xl);
-  padding: 20px;
+  padding: 16px 18px 18px;
   box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.family-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.family-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.family-card-kicker svg {
+  width: 16px;
+  height: 16px;
+}
+
+.family-live-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.family-hero-body {
   display: flex;
   align-items: center;
   gap: 20px;
@@ -1881,13 +1994,13 @@ textarea {
 
 .progress-ring-bg {
   fill: none;
-  stroke: var(--surface-muted);
+  stroke: #E6EDF5;
   stroke-width: 10;
 }
 
 .progress-ring-fg {
   fill: none;
-  stroke: var(--sage);
+  stroke: var(--emerald);
   stroke-width: 10;
   stroke-linecap: round;
   stroke-dasharray: 289;
@@ -1905,15 +2018,17 @@ textarea {
 }
 
 .ring-big-num {
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: -0.5px;
-  line-height: 1.1;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.08;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .ring-sub-lbl {
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-3);
 }
 
@@ -1921,23 +2036,24 @@ textarea {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .hero-stat-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 14px;
 }
 
+/* Apple Health Rounded Vertical Color Bar */
 .stat-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width: 4px;
+  height: 18px;
+  border-radius: 99px;
 }
-.stat-dot.sage { background-color: var(--sage); }
-.stat-dot.slate { background-color: var(--slate); }
+.stat-dot.sage { background-color: var(--emerald); }
+.stat-dot.slate { background-color: var(--accent); }
 .stat-dot.amber { background-color: var(--amber); }
 
 .stat-name {
@@ -1947,35 +2063,37 @@ textarea {
 }
 
 .stat-val {
-  font-size: 16px;
-  font-weight: 900;
+  font-size: 17px;
+  font-weight: 800;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .family-summary-caption {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-2);
   font-weight: 500;
-  padding: 0 4px;
-  margin-top: -6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
 }
 
 .list-section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4px;
+  padding: 2px 4px 0;
 }
 
 .section-label {
-  font-size: 16px;
-  font-weight: 900;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
   color: var(--ink);
 }
 
 .section-meta-text {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-3);
 }
 
@@ -1987,13 +2105,13 @@ textarea {
   align-items: center;
   justify-content: center;
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 800;
   flex-shrink: 0;
   margin-top: 1px;
 }
-.ro-icon.sage { background-color: var(--sage-bg); color: var(--sage); }
-.ro-icon.slate { background-color: var(--slate-bg); color: var(--slate); }
-.ro-icon.amber { background-color: rgba(181, 104, 18, 0.14); color: var(--amber-ink); }
+.ro-icon.sage { background-color: var(--emerald-bg); color: var(--emerald); }
+.ro-icon.slate { background-color: var(--accent-tint); color: var(--accent); }
+.ro-icon.amber { background-color: rgba(217, 119, 6, 0.14); color: var(--amber-ink); }
 
 .task-lead-icon {
   width: 36px;
@@ -2013,14 +2131,14 @@ textarea {
 }
 
 /* ==========================================================================
-   TAB 2: HISTORY (Standard Closed-Loop + Elderly Oversized Audio Mode)
+   TAB 2: HISTORY (iOS Segmented Filter + Closed-Loop Rail)
    ========================================================================== */
 .seg-filter {
   display: flex;
   background-color: var(--surface-muted);
-  border-radius: 12px;
-  padding: 4px;
-  gap: 3px;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
   margin-bottom: 14px;
 }
 
@@ -2029,10 +2147,10 @@ textarea {
   border: none;
   background: transparent;
   color: var(--ink-2);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 7px 6px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -2044,13 +2162,13 @@ textarea {
 .seg-filter-btn.active {
   background-color: var(--surface);
   color: var(--ink);
-  box-shadow: 0 1px 4px rgba(35, 29, 26, 0.08);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.09);
 }
 
 .seg-count {
   font-size: 11px;
   color: var(--ink-3);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .seg-filter-btn.active .seg-count {
@@ -2075,7 +2193,7 @@ textarea {
 
 .h-card.is-amber {
   background-color: var(--amber-bg);
-  box-shadow: inset 0 0 0 1px rgba(228, 181, 104, 0.6);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--amber-border);
 }
 
 .h-head {
@@ -2087,13 +2205,13 @@ textarea {
 
 .h-date {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-3);
 }
 
 .h-title {
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
 }
@@ -2103,7 +2221,7 @@ textarea {
   flex-direction: column;
   gap: 4px;
   padding-left: 10px;
-  border-left: 2px solid var(--surface-muted);
+  border-left: 2px solid #CBD5E1;
 }
 
 .h-step {
@@ -2114,8 +2232,9 @@ textarea {
 
 .h-step-time {
   color: var(--ink-3);
-  font-weight: 700;
-  margin-right: 4px;
+  font-weight: 600;
+  margin-right: 5px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Elderly Audio History Cards */
@@ -2126,6 +2245,7 @@ textarea {
 
 .h-card-elderly .h-title {
   font-size: 23px;
+  font-weight: 800;
   line-height: 1.38;
 }
 
@@ -2143,10 +2263,10 @@ textarea {
   min-height: 58px;
   border: none;
   border-radius: 14px;
-  background-color: var(--slate-bg);
-  color: var(--slate-ink);
+  background-color: var(--accent-tint);
+  color: var(--accent-dark);
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2164,51 +2284,51 @@ textarea {
   padding: 32px 16px;
   color: var(--ink-3);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   background-color: var(--surface);
   border-radius: var(--r-md);
   box-shadow: var(--shadow-card);
 }
 
 /* ==========================================================================
-   TAB 3: FAMILY SPACE (Refined Editorial Explore Cards — No Dashed Boxes!)
+   TAB 3: FAMILY SPACE (Apple Health "Browse Categories" Style)
    ========================================================================== */
 .panel-subtitle {
   font-size: 14px;
   color: var(--ink-2);
-  margin: -6px 0 16px;
+  margin: 0 0 14px;
 }
 
 .space-grid {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .space-card {
   background-color: var(--surface);
   border-radius: var(--r-lg);
-  padding: 16px;
+  padding: 15px 16px;
   box-shadow: var(--shadow-card);
   display: flex;
-  gap: 14px;
-  align-items: flex-start;
+  gap: 13px;
+  align-items: center;
 }
 
 .space-icon-tile {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.space-icon-tile.terracotta { background-color: var(--accent-tint); color: var(--accent); }
-.space-icon-tile.sage { background-color: var(--sage-bg); color: var(--sage); }
-.space-icon-tile.amber { background-color: var(--amber-bg); color: var(--amber); }
-.space-icon-tile.slate { background-color: var(--slate-bg); color: var(--slate); }
+.space-icon-tile.blue { background-color: var(--accent-tint); color: var(--accent); }
+.space-icon-tile.teal { background-color: var(--teal-bg); color: var(--teal); }
+.space-icon-tile.rose { background-color: var(--rose-bg); color: var(--rose); }
+.space-icon-tile.indigo { background-color: var(--indigo-bg); color: var(--indigo); }
 
 .space-icon-tile svg {
   width: 22px;
@@ -2225,18 +2345,18 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .space-title {
   font-size: 15.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
 }
 
 .space-badge {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-3);
   background-color: var(--surface-soft);
   padding: 2px 8px;
@@ -2247,7 +2367,7 @@ textarea {
 .space-desc {
   font-size: 13px;
   color: var(--ink-2);
-  line-height: 1.45;
+  line-height: 1.42;
 }
 
 /* ==========================================================================
@@ -2258,7 +2378,8 @@ textarea {
   bottom: 80px;
   left: 16px;
   right: 16px;
-  background-color: var(--ink);
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(14px);
   color: #FFFFFF;
   border-radius: 14px;
   padding: 11px 14px;
@@ -2267,7 +2388,7 @@ textarea {
   justify-content: space-between;
   gap: 10px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: var(--shadow-lift);
   z-index: 40;
 }
@@ -2275,22 +2396,23 @@ textarea {
 .undo-toast-btn {
   border: none;
   background: rgba(255, 255, 255, 0.16);
-  color: #FCD796;
+  color: #7DD3FC;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   padding: 5px 12px;
   border-radius: 8px;
   cursor: pointer;
 }
 
 /* ==========================================================================
-   BOTTOM SHEET MODALS
+   BOTTOM SHEET MODALS (Cool Frosted iOS Sheets)
    ========================================================================== */
 .sheet-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(35, 29, 26, 0.42);
-  backdrop-filter: blur(2px);
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -2301,12 +2423,12 @@ textarea {
   width: 100%;
   max-height: 86%;
   background-color: var(--surface);
-  border-radius: 26px 26px 0 0;
+  border-radius: 28px 28px 0 0;
   padding: 10px 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  box-shadow: 0 -10px 40px rgba(35, 29, 26, 0.16);
+  box-shadow: 0 -12px 44px rgba(15, 23, 42, 0.16);
   animation: sheetRise 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
@@ -2321,9 +2443,9 @@ textarea {
 
 .sheet-handle {
   width: 38px;
-  height: 4px;
+  height: 5px;
   border-radius: 999px;
-  background-color: rgba(35, 29, 26, 0.16);
+  background-color: #CBD5E1;
   margin: 0 auto 2px;
   flex-shrink: 0;
 }
@@ -2337,8 +2459,9 @@ textarea {
 
 .sheet-title {
   font-size: 20px;
-  font-weight: 900;
-  letter-spacing: -0.2px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--ink);
 }
 
 .sheet-subtitle {
@@ -2348,21 +2471,21 @@ textarea {
 }
 
 .sheet-close-btn {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: none;
   background-color: var(--surface-soft);
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
 }
 
 .sheet-lang-mini {
   display: flex;
-  background-color: var(--surface-soft);
+  background-color: var(--surface-muted);
   border-radius: 10px;
-  padding: 3px;
+  padding: 2px;
   gap: 2px;
 }
 
@@ -2372,7 +2495,7 @@ textarea {
   background: transparent;
   color: var(--ink-2);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 6px;
   border-radius: 8px;
   cursor: pointer;
@@ -2381,7 +2504,7 @@ textarea {
 .mini-lang-btn.active {
   background-color: var(--surface);
   color: var(--ink);
-  box-shadow: 0 1px 4px rgba(35, 29, 26, 0.08);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
 }
 
 /* Welcome Guide Steps */
@@ -2407,9 +2530,9 @@ textarea {
   justify-content: center;
   flex-shrink: 0;
 }
-.welcome-icon.sage { background-color: var(--sage-bg); color: var(--sage); }
+.welcome-icon.sage { background-color: var(--emerald-bg); color: var(--emerald); }
 .welcome-icon.amber { background-color: var(--amber-bg); color: var(--amber); }
-.welcome-icon.slate { background-color: var(--slate-bg); color: var(--slate); }
+.welcome-icon.slate { background-color: var(--accent-tint); color: var(--accent); }
 
 .welcome-icon svg {
   width: 20px;
@@ -2427,7 +2550,7 @@ textarea {
 
 .welcome-copy strong {
   font-size: 14.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -2448,7 +2571,7 @@ textarea {
 
 .ask-preview-title {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
   line-height: 1.3;
 }
@@ -2456,7 +2579,7 @@ textarea {
 .ask-preview-time {
   font-size: 12px;
   color: var(--ink-3);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .ask-form {
@@ -2470,7 +2593,7 @@ textarea {
   min-height: 108px;
   resize: vertical;
   padding: 12px 14px;
-  border: 1.5px solid var(--hairline-strong);
+  border: 1.5px solid #E2E8F0;
   border-radius: 14px;
   background-color: var(--canvas);
   color: var(--ink);
@@ -2499,21 +2622,21 @@ textarea {
 
 .ask-error {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--amber-ink);
 }
 
 .ask-char-count {
   margin-left: auto;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-3);
 }
 
 .ask-hint-copy {
   font-size: 12px;
-  color: var(--slate-ink);
-  background-color: var(--slate-bg);
+  color: var(--accent-dark);
+  background-color: var(--accent-tint);
   padding: 8px 11px;
   border-radius: 10px;
   line-height: 1.4;
@@ -2550,7 +2673,8 @@ textarea {
 
 .clause-item h4 {
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
+  color: var(--ink);
   margin-bottom: 4px;
 }
 
@@ -2570,7 +2694,7 @@ textarea {
 
 .notif-count {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-3);
 }
 
@@ -2595,7 +2719,7 @@ textarea {
 }
 
 .notif-row.unread {
-  background-color: var(--slate-bg);
+  background-color: var(--accent-tint);
 }
 
 .notif-row.unread.tone-amber {
@@ -2603,7 +2727,7 @@ textarea {
 }
 
 .notif-row.unread.tone-sage {
-  background-color: var(--sage-bg);
+  background-color: var(--emerald-bg);
 }
 
 .notif-pip {
@@ -2626,7 +2750,7 @@ textarea {
 
 .notif-title {
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
   margin-bottom: 2px;
 }
@@ -2640,7 +2764,7 @@ textarea {
 
 .notif-time {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-3);
   margin-top: 4px;
 }

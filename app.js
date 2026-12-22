@@ -981,12 +981,28 @@ function updateAppChrome() {
   const dict = I18N[state.helperLang];
 
   if (!state.role) return;
+  const histTitleEl = document.getElementById('historyPageTitle');
+  const spaceTitleEl = document.getElementById('spacePageTitle');
   if (state.role !== 'elderly') {
-    document.getElementById('appHeaderDate').textContent = isHelper ? dict.headerDate : '陳氏家庭 · 今日照護';
-    document.getElementById('appHeaderGreeting').textContent = isHelper ? dict.headerGreeting : '早安，陳小姐';
+    const headerDate = isHelper ? dict.headerDate : '陳氏家庭';
+    let greetingText = isHelper ? dict.headerGreeting : '早安，陳小姐';
+    if (state.activeTab === 'history') {
+      greetingText = isHelper ? dict.historyTitle : '歷史紀錄';
+    } else if (state.activeTab === 'space') {
+      greetingText = isHelper ? dict.spaceTitle : '家庭空間';
+    }
+    document.getElementById('appHeaderDate').textContent = state.activeTab === 'main'
+      ? (isHelper ? dict.headerDate : '陳氏家庭 · 今日照護')
+      : headerDate;
+    document.getElementById('appHeaderGreeting').textContent = greetingText;
     document.getElementById('tabLabelMain').textContent = isHelper ? dict.tabMain : '今日照護';
     document.getElementById('tabLabelHistory').textContent = isHelper ? dict.tabHistory : '歷史紀錄';
     document.getElementById('tabLabelSpace').textContent = isHelper ? dict.tabSpace : '家庭空間';
+    if (histTitleEl) histTitleEl.classList.add('hidden');
+    if (spaceTitleEl) spaceTitleEl.classList.add('hidden');
+  } else {
+    if (histTitleEl) histTitleEl.classList.remove('hidden');
+    if (spaceTitleEl) spaceTitleEl.classList.remove('hidden');
   }
 }
 
@@ -1057,7 +1073,7 @@ function setupHandwritingPad({ canvasId, wrapId, watermarkId, strokeInfoId, erro
 
   function redraw() {
     ctx.clearRect(0, 0, cssW, cssH);
-    ctx.strokeStyle = '#231D1A';
+    ctx.strokeStyle = '#0F172A';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 5;
@@ -1371,7 +1387,7 @@ document.getElementById('mainClearCanvasBtn').addEventListener('click', () => ma
 document.getElementById('mainRecognizeCanvasBtn').addEventListener('click', () => {
   if (!mainPad.hasStrokes()) {
     mainPad.showEmptyError();
-    speakCantonese('請先喺宣紙格入面寫字呀', '提提你：請先寫字');
+    speakCantonese('請先喺格仔入面寫字呀', '提提你：請先寫字');
     return;
   }
   beginElderlyRecognition('handwrite');
@@ -1873,7 +1889,7 @@ function buildHelperTaskCard(task, lang, dict) {
 
   if (task.askedText && (isWaiting || isReplied)) {
     const qNote = document.createElement('div');
-    qNote.className = 't-quote-note amber';
+    qNote.className = 't-quote-note ' + (isWaiting ? 'amber' : 'neutral');
     qNote.textContent = `${dict.youAsked} "${task.askedText}"`;
     body.appendChild(qNote);
   }
@@ -2003,7 +2019,7 @@ function renderFamilyScreen() {
 
     if (task.askedText && (isWaiting || isReplied)) {
       const qNote = document.createElement('div');
-      qNote.className = 't-quote-note amber';
+      qNote.className = 't-quote-note ' + (isWaiting ? 'amber' : 'neutral');
       qNote.textContent = `外傭提問：「${task.askedText}」`;
       body.appendChild(qNote);
     }
@@ -2157,7 +2173,7 @@ function renderSpaceTab() {
 
   const modules = [
     {
-      tone: 'terracotta',
+      tone: 'blue',
       icon: ICONS.memory,
       title: isHelper ? { en: 'Memory Layer', tl: 'Memory Layer', id: 'Memory Layer' }[lang] : '專屬記憶庫',
       badge: isHelper ? { en: 'Soon', tl: 'Malapit na', id: 'Segera' }[lang] : '即將推出',
@@ -2166,7 +2182,7 @@ function renderSpaceTab() {
         : '記錄長者稱呼、飲食禁忌（唔食牛／少甜）、食藥時間與常去醫院。'
     },
     {
-      tone: 'sage',
+      tone: 'teal',
       icon: ICONS.photo,
       title: isHelper ? { en: 'Family Moments', tl: 'Mga Larawan ng Pamilya', id: 'Foto & Pesan Keluarga' }[lang] : '相簿與語音問候',
       badge: isHelper ? { en: 'Soon', tl: 'Malapit na', id: 'Segera' }[lang] : '即將推出',
@@ -2175,7 +2191,7 @@ function renderSpaceTab() {
         : '子女隨時分享生活照與粵語問候語音，陪伴長者安心生活。'
     },
     {
-      tone: 'amber',
+      tone: 'rose',
       icon: ICONS.phone,
       title: isHelper ? { en: 'Emergency Card', tl: 'Emergency Card', id: 'Kartu Darurat' }[lang] : '緊急聯絡與住址卡',
       badge: isHelper ? { en: 'Planned', tl: 'Naka-plano', id: 'Direncanakan' }[lang] : '規劃中',
@@ -2184,7 +2200,7 @@ function renderSpaceTab() {
         : '一鍵撥打雇主與診所熱線，並附中英對照住址卡方便覆診。'
     },
     {
-      tone: 'slate',
+      tone: 'indigo',
       icon: ICONS.calendar,
       title: isHelper ? { en: 'Weekly Routine', tl: 'Lingguhang Iskedyul', id: 'Jadwal Mingguan' }[lang] : '日常照護時間表',
       badge: isHelper ? { en: 'Planned', tl: 'Naka-plano', id: 'Direncanakan' }[lang] : '規劃中',
@@ -2208,6 +2224,7 @@ function renderSpaceTab() {
         </div>
         <p class="space-desc">${escapeHtml(m.desc)}</p>
       </div>
+      <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
     `;
     container.appendChild(card);
   });
