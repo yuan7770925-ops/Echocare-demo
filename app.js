@@ -53,7 +53,15 @@ const I18N = {
     notifTitle: 'Notifications',
     notifUnreadFmt: (n) => `${n} unread`,
     notifMarkAll: 'Mark all read',
-    notifEmpty: 'No notifications yet.'
+    notifEmpty: 'No notifications yet.',
+    askModalTitle: 'Ask Grandma',
+    askInputLabel: 'Type your specific question for Grandma',
+    askInputPlaceholder: 'Type your question here (e.g. Which brand or where is it?)',
+    askEmptyError: 'Please type your question before sending.',
+    askTranslateNote: 'AI will translate your question into Cantonese and read it aloud to Grandma.',
+    askCancelBtn: 'Cancel',
+    askSendBtn: 'Send to Grandma',
+    youAskedPrefix: 'You asked:'
   },
   tl: {
     guideBtn: 'Gabay',
@@ -99,7 +107,15 @@ const I18N = {
     notifTitle: 'Mga Abiso',
     notifUnreadFmt: (n) => `${n} hindi pa nababasa`,
     notifMarkAll: 'Markahan lahat',
-    notifEmpty: 'Wala pang abiso.'
+    notifEmpty: 'Wala pang abiso.',
+    askModalTitle: 'Tanungin si Lola',
+    askInputLabel: 'Isulat po ang iyong tanong para kay Lola',
+    askInputPlaceholder: 'I-type po dito ang tanong (hal. Alin po o saan nakalagay?)',
+    askEmptyError: 'Pakisulat po muna ang iyong tanong bago ipadala.',
+    askTranslateNote: 'Isasalin ng AI sa Cantonese ang iyong tanong at babasahin nang malakas kay Lola.',
+    askCancelBtn: 'Kanselahin',
+    askSendBtn: 'Ipadala kay Lola',
+    youAskedPrefix: 'Tanong mo:'
   },
   id: {
     guideBtn: 'Panduan',
@@ -145,7 +161,15 @@ const I18N = {
     notifTitle: 'Notifikasi',
     notifUnreadFmt: (n) => `${n} belum dibaca`,
     notifMarkAll: 'Tandai semua dibaca',
-    notifEmpty: 'Belum ada notifikasi.'
+    notifEmpty: 'Belum ada notifikasi.',
+    askModalTitle: 'Tanya Nenek',
+    askInputLabel: 'Ketik pertanyaan spesifik untuk Nenek',
+    askInputPlaceholder: 'Ketik pertanyaan di sini (mis. Merek yang mana atau di mana?)',
+    askEmptyError: 'Silakan ketik pertanyaan Anda terlebih dahulu.',
+    askTranslateNote: 'AI akan menerjemahkan pertanyaan Anda ke bahasa Kanton dan membacakannya untuk Nenek.',
+    askCancelBtn: 'Batal',
+    askSendBtn: 'Kirim ke Nenek',
+    youAskedPrefix: 'Pertanyaan Anda:'
   }
 };
 
@@ -1219,6 +1243,10 @@ function renderElderlyScreen() {
 
     document.getElementById('elderlyDynamicQuestionText').textContent =
       state.pendingQuestion.cantoneseQuestion;
+    document.getElementById('elderlyDemoOriginNote').classList.toggle(
+      'hidden',
+      !state.pendingQuestion.isCustomTyped
+    );
 
     showQuestionInputStage(state.qInputMode);
     // Auto-read question aloud so non-literate elderly hear immediately (Soife #9 & #13)
@@ -1622,6 +1650,7 @@ function setHelperLanguage(lang) {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
   syncHelperGuideModalText();
+  syncAskModalText();
   updateLocalizedChrome();
   if (state.role === 'helper') {
     if (state.activeTab === 'main') renderHelperScreen();
@@ -1709,7 +1738,123 @@ function toggleTaskCompleted(task, nextState) {
   renderHelperScreen();
 }
 
-function triggerAskOnTask(taskId) {
+/* --- Helper "Ask Grandma" Pure Text Input Modal --- */
+const askQuestionModal = document.getElementById('askQuestionModal');
+const askQuestionInput = document.getElementById('askQuestionInput');
+const askInputError = document.getElementById('askInputError');
+const askCharCount = document.getElementById('askCharCount');
+let activeAskTargetId = null; // task.id or '__unclear__'
+
+function buildUnclearTaskTemplate() {
+  return {
+    id: 't-unclear',
+    icon: 'shopping',
+    title: {
+      zh: '買豉油（未指定邊隻牌子）',
+      en: 'Buy soy sauce (brand unclear)',
+      tl: 'Bumili ng toyo (hindi malinaw kung alin)',
+      id: 'Beli kecap asin (merek belum jelas)'
+    },
+    time: {
+      zh: '今日 · 買餸',
+      en: 'Today · Grocery',
+      tl: 'Ngayon · Pamimili',
+      id: 'Hari ini · Belanja'
+    },
+    cantoneseQ: '工人姐姐問你：你想買邊一隻呀？',
+    heardReply: '「係綠色包裝嗰隻豉油」',
+    replyText: {
+      zh: '長者已回覆：「係綠色包裝嗰隻豉油」',
+      en: 'Grandma replied: "The soy sauce in the green package"',
+      tl: 'Sagot ni Lola: "Ang toyo po na nasa berdeng pakete"',
+      id: 'Jawaban Nenek: "Kecap asin dalam kemasan hijau"'
+    },
+    completed: false,
+    status: 'normal',
+    askedText: ''
+  };
+}
+
+function getAskModalTaskPreview(targetId) {
+  if (targetId === '__unclear__') {
+    return state.tasks.find((t) => t.id === 't-unclear') || buildUnclearTaskTemplate();
+  }
+  return state.tasks.find((t) => t.id === targetId) || null;
+}
+
+function syncAskModalText() {
+  const lang = state.helperLang;
+  const dict = I18N[lang];
+  document.getElementById('askModalTitle').textContent = dict.askModalTitle;
+  document.getElementById('askInputLabel').textContent = dict.askInputLabel;
+  askQuestionInput.placeholder = dict.askInputPlaceholder;
+  askInputError.textContent = dict.askEmptyError;
+  document.getElementById('askTranslateNote').textContent = dict.askTranslateNote;
+  document.getElementById('cancelAskModalBtn').textContent = dict.askCancelBtn;
+  document.getElementById('confirmAskModalBtn').textContent = dict.askSendBtn;
+
+  if (activeAskTargetId) {
+    const previewTask = getAskModalTaskPreview(activeAskTargetId);
+    if (previewTask) {
+      document.getElementById('askModalTaskIcon').innerHTML = ICONS[previewTask.icon] || ICONS.hospital;
+      document.getElementById('askModalTaskTitle').textContent = previewTask.title[lang];
+      document.getElementById('askModalTaskTime').textContent = previewTask.time[lang];
+    }
+  }
+}
+
+function openAskModal(targetId) {
+  activeAskTargetId = targetId;
+  askQuestionInput.value = '';
+  askQuestionInput.classList.remove('is-invalid');
+  askInputError.classList.add('hidden');
+  askCharCount.textContent = '0 / 200';
+  syncAskModalText();
+  askQuestionModal.classList.remove('hidden');
+  setTimeout(() => askQuestionInput.focus(), 50);
+}
+
+function closeAskModal() {
+  activeAskTargetId = null;
+  askQuestionModal.classList.add('hidden');
+}
+
+askQuestionInput.addEventListener('input', () => {
+  askCharCount.textContent = `${askQuestionInput.value.length} / 200`;
+  if (askQuestionInput.value.trim().length > 0) {
+    askQuestionInput.classList.remove('is-invalid');
+    askInputError.classList.add('hidden');
+  }
+});
+
+document.getElementById('closeAskModalXBtn').addEventListener('click', closeAskModal);
+document.getElementById('cancelAskModalBtn').addEventListener('click', closeAskModal);
+
+document.getElementById('askQuestionForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const questionText = askQuestionInput.value.trim();
+  if (!questionText) {
+    askQuestionInput.classList.add('is-invalid');
+    askInputError.classList.remove('hidden');
+    askQuestionInput.focus();
+    return;
+  }
+
+  let taskId = activeAskTargetId;
+  if (taskId === '__unclear__') {
+    let unclearTask = state.tasks.find((t) => t.id === 't-unclear');
+    if (!unclearTask) {
+      unclearTask = buildUnclearTaskTemplate();
+      state.tasks.unshift(unclearTask);
+    }
+    taskId = unclearTask.id;
+  }
+
+  closeAskModal();
+  triggerAskOnTask(taskId, questionText);
+});
+
+function triggerAskOnTask(taskId, customQuestion) {
   const idx = state.tasks.findIndex((t) => t.id === taskId);
   if (idx === -1) return;
 
@@ -1720,31 +1865,60 @@ function triggerAskOnTask(taskId) {
   const [task] = state.tasks.splice(idx, 1);
   task.status = 'waiting';
   task.completed = false;
+  task.askedText = customQuestion;
   state.tasks.unshift(task);
+
+  const elderlyDisplayQuestion = `工人姐姐問你：「${customQuestion}」`;
 
   state.pendingQuestion = {
     taskId: task.id,
-    cantoneseQuestion: task.cantoneseQ,
+    rawQuestion: customQuestion,
+    cantoneseQuestion: elderlyDisplayQuestion,
+    isCustomTyped: true,
     heardReply: task.heardReply
   };
   state.questionDeferred = false;
+
+  state.historyEvents.unshift({
+    id: `h-ask-${Date.now()}`,
+    state: 'proceeding',
+    dateZh: `今日 ${formatNowTime()} · 外傭提問`,
+    date: {
+      en: `Today ${formatNowTime()} · Helper Asked`,
+      tl: `Ngayon ${formatNowTime()} · Nagtanong`,
+      id: `Hari ini ${formatNowTime()} · Bertanya`
+    },
+    statusZh: '等待長者回覆',
+    status: {
+      en: 'Waiting Reply',
+      tl: 'Naghihintay ng sagot',
+      id: 'Menunggu jawaban'
+    },
+    quoteZh: `${task.title.zh} — 外傭提問：「${customQuestion}」`,
+    summaryZh: '問題已直送長者端大字彈窗，正等待長者語音或手寫回覆。',
+    summary: {
+      en: `Question sent: "${customQuestion}" · Waiting for Grandma's reply.`,
+      tl: `Tanong na ipinadala: "${customQuestion}" · Naghihintay ng sagot ni Lola.`,
+      id: `Pertanyaan dikirim: "${customQuestion}" · Menunggu jawaban Nenek.`
+    }
+  });
 
   addNotification({
     targetRole: 'elderly',
     tone: 'amber',
     titleZh: '工人姐姐有嘢問你',
-    bodyZh: task.cantoneseQ
+    bodyZh: elderlyDisplayQuestion
   });
   addNotification({
     targetRole: 'family',
     tone: 'amber',
     titleZh: '外傭發起澄清提問',
-    bodyZh: `${task.title.zh}：等待長者回覆確認。`
+    bodyZh: `${task.title.zh} — 外傭提問：「${customQuestion}」`
   });
 
   showPushToast(
     state.helperLang === 'en' ? 'Question sent to Grandma' : state.helperLang === 'tl' ? 'Naipadala na po kay Lola' : 'Pertanyaan dikirim ke Nenek',
-    state.helperLang === 'en' ? 'Switch to Elderly tab to hear and reply directly.' : state.helperLang === 'tl' ? 'Lumipat sa tab ng Lola para sumagot.' : 'Pindah ke peran Lansia untuk membalas.',
+    `"${customQuestion}"`,
     'amber'
   );
 
@@ -1752,37 +1926,7 @@ function triggerAskOnTask(taskId) {
 }
 
 document.getElementById('unclearQuickAskBtn').addEventListener('click', () => {
-  let unclearTask = state.tasks.find((t) => t.id === 't-unclear');
-  if (!unclearTask) {
-    unclearTask = {
-      id: 't-unclear',
-      icon: 'shopping',
-      title: {
-        zh: '買豉油（未指定邊隻牌子）',
-        en: 'Buy soy sauce (brand unclear)',
-        tl: 'Bumili ng toyo (hindi malinaw kung alin)',
-        id: 'Beli kecap asin (merek belum jelas)'
-      },
-      time: {
-        zh: '今日 · 買餸',
-        en: 'Today · Grocery',
-        tl: 'Ngayon · Pamimili',
-        id: 'Hari ini · Belanja'
-      },
-      cantoneseQ: '工人姐姐問你：你想買邊一隻呀？',
-      heardReply: '「係綠色包裝嗰隻豉油」',
-      replyText: {
-        zh: '長者已回覆：「係綠色包裝嗰隻豉油」',
-        en: 'Grandma replied: "The soy sauce in the green package"',
-        tl: 'Sagot ni Lola: "Ang toyo po na nasa berdeng pakete"',
-        id: 'Jawaban Nenek: "Kecap asin dalam kemasan hijau"'
-      },
-      completed: false,
-      status: 'normal'
-    };
-    state.tasks.unshift(unclearTask);
-  }
-  triggerAskOnTask(unclearTask.id);
+  openAskModal('__unclear__');
 });
 
 function renderHelperScreen() {
@@ -1856,6 +2000,13 @@ function renderHelperScreen() {
     info.appendChild(nameEl);
     info.appendChild(metaRow);
 
+    if (task.askedText && (isWaiting || isReplied)) {
+      const qQuote = document.createElement('div');
+      qQuote.className = 'task-question-quote';
+      qQuote.textContent = `${dict.youAskedPrefix} "${task.askedText}"`;
+      info.appendChild(qQuote);
+    }
+
     if (isWaiting) {
       const badge = document.createElement('div');
       badge.className = 'task-badge waiting';
@@ -1873,7 +2024,7 @@ function renderHelperScreen() {
     askBtn.className = 'ask-grandma-btn';
     askBtn.textContent = isWaiting ? dict.askedBtn : dict.askBtn;
     askBtn.disabled = isWaiting;
-    askBtn.addEventListener('click', () => triggerAskOnTask(task.id));
+    askBtn.addEventListener('click', () => openAskModal(task.id));
 
     card.appendChild(cb);
     card.appendChild(iconBox);
@@ -1941,6 +2092,13 @@ function renderFamilyScreen() {
     info.appendChild(nameEl);
     info.appendChild(timeEl);
 
+    if (task.askedText && (isWaiting || isReplied)) {
+      const qQuote = document.createElement('div');
+      qQuote.className = 'task-question-quote';
+      qQuote.textContent = `外傭提問：「${task.askedText}」`;
+      info.appendChild(qQuote);
+    }
+
     if (isWaiting) {
       const badge = document.createElement('div');
       badge.className = 'task-badge waiting';
@@ -2005,7 +2163,9 @@ function buildCombinedHistoryRecords() {
           : (isWaiting ? '等待澄清回覆' : '進行中'),
         quote: isHelper ? t.title[lang] : `今日任務：「${t.title.zh}」`,
         summary: isWaiting
-          ? (isHelper ? dict.waitingBadge : '外傭已發起詢問，正等待長者回覆確認。')
+          ? (isHelper
+            ? `${dict.youAskedPrefix} "${t.askedText || ''}" · ${dict.waitingBadge}`
+            : `外傭提問：「${t.askedText || ''}」· 正等待長者回覆確認。`)
           : t.status === 'replied'
           ? (isHelper ? t.replyText[lang] : t.replyText.zh)
           : (isHelper ? 'Task is currently active and waiting to be checked off.' : '任務進行中，工人姐姐完成後可隨時勾選或撤銷。')

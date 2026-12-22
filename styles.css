@@ -1338,12 +1338,30 @@ input {
   background-color: var(--amber-bg);
   border: 3px solid var(--amber-border);
   border-radius: var(--radius-lg);
-  padding: 14px 14px 12px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   box-shadow: var(--shadow-md);
+}
+
+.elderly-direct-popup .elderly-stage {
+  gap: 6px;
+}
+
+.elderly-direct-popup .record-ring-sm {
+  width: 158px;
+  height: 158px;
+  margin: 0;
+}
+
+.elderly-direct-popup .circle-btn-sm {
+  width: 150px;
+  height: 150px;
+  font-size: 24px;
+  gap: 4px;
+  padding: 10px;
 }
 
 .elderly-direct-popup .elderly-done-banner {
@@ -1372,7 +1390,7 @@ input {
   color: var(--amber-ink);
   font-size: 24px;
   font-weight: 900;
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
@@ -1381,16 +1399,17 @@ input {
 }
 
 .elderly-popup-badge svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
 .elderly-popup-question {
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 900;
   color: var(--ink-primary);
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.3;
+  word-break: break-word;
 }
 
 .elderly-defer-link {
@@ -2382,3 +2401,154 @@ input {
   color: var(--ink-muted);
   margin-top: 4px;
 }
+
+/* ==========================================================================
+   ASK GRANDMA PURE TEXT INPUT MODAL & QUESTION QUOTE STYLES
+   ========================================================================== */
+.ask-task-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.ask-task-preview-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ask-task-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.ask-task-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.ask-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ask-textarea {
+  width: 100%;
+  min-height: 104px;
+  resize: vertical;
+  padding: 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-app);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ask-textarea:focus {
+  border-color: var(--brand);
+  background-color: #FFFFFF;
+}
+
+.ask-textarea.is-invalid {
+  border-color: var(--amber-border);
+  background-color: var(--amber-bg);
+}
+
+.ask-input-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
+}
+
+.ask-error-text {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--amber-ink);
+}
+
+.ask-char-count {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.ask-translate-note {
+  background-color: var(--blue-bg);
+  border: 1px solid #BFDBFE;
+  color: var(--blue-ink);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.modal-btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.secondary-cta-btn {
+  flex: 0.72;
+  min-height: 48px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondary-cta-btn:active {
+  background-color: var(--bg-subtle);
+}
+
+.modal-btn-row .primary-cta-btn {
+  flex: 1.28;
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.task-question-quote {
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.75);
+  border-left: 3px solid var(--amber-border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--amber-ink);
+  line-height: 1.38;
+  word-break: break-word;
+}
+
+.elderly-demo-note {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--amber-ink);
+}
+

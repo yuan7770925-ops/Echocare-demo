@@ -363,6 +363,10 @@
               工人姐姐問你：你想買邊一隻呀？
             </div>
 
+            <div id="elderlyDemoOriginNote" class="elderly-demo-note hidden">
+              演示版直出外傭原文 · 正式版由 AI 自動翻譯成粵語
+            </div>
+
             <button type="button" id="qReplayQuestionBtn" class="elderly-replay-btn amber-replay">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -719,6 +723,53 @@
           <button type="button" id="markAllReadBtn" class="text-utility-btn">全部標為已讀</button>
         </div>
         <div id="notifListContainer" class="notif-list"></div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL 4: HELPER "ASK GRANDMA" PURE TEXT INPUT MODAL
+         ====================================================================== -->
+    <div id="askQuestionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="askModalTitle">
+      <div class="modal-card ask-modal-card">
+        <div class="modal-header-row">
+          <h3 id="askModalTitle" class="modal-title">Ask Grandma</h3>
+          <button type="button" id="closeAskModalXBtn" class="modal-close-x" aria-label="Close">✕</button>
+        </div>
+
+        <div class="ask-task-preview">
+          <div id="askModalTaskIcon" class="task-icon-box" aria-hidden="true"></div>
+          <div class="ask-task-preview-text">
+            <div id="askModalTaskTitle" class="ask-task-title"></div>
+            <div id="askModalTaskTime" class="ask-task-time"></div>
+          </div>
+        </div>
+
+        <form id="askQuestionForm" class="ask-form" novalidate>
+          <label class="field-group" for="askQuestionInput">
+            <span id="askInputLabel" class="field-label">Type your specific question for Grandma</span>
+            <textarea
+              id="askQuestionInput"
+              class="ask-textarea"
+              rows="4"
+              maxlength="200"
+              placeholder="e.g. Which drawer is the medical card in?"
+            ></textarea>
+          </label>
+
+          <div class="ask-input-meta">
+            <span id="askInputError" class="ask-error-text hidden">Please type your question before sending.</span>
+            <span id="askCharCount" class="ask-char-count">0 / 200</span>
+          </div>
+
+          <div id="askTranslateNote" class="ask-translate-note">
+            AI will automatically translate your question into Cantonese and read it aloud to Grandma.
+          </div>
+
+          <div class="modal-btn-row">
+            <button type="button" id="cancelAskModalBtn" class="secondary-cta-btn">Cancel</button>
+            <button type="submit" id="confirmAskModalBtn" class="primary-cta-btn">Send to Grandma</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
